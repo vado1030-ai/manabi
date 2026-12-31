@@ -1,0 +1,80 @@
+/* おはなしのもり：こけの緑・クリームの紙・木の茶・木の実の赤・空の水色 */
+:root{color-scheme:light;--bg:#f7f3e3;--bg2:#ece6cf;--ink:#3d3324;--ink2:#8a7d66;--card:#fffdf5;--line:#d9cfae;--acc:#4f8a4c;--acc-ink:#fff;--acc2:#d6475a;--ok:#4f9a55;--ng:#e2775f;--gold:#f0b429;
+  --fd:"Yusei Magic","Zen Maru Gothic",sans-serif;--fb:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;--fn:"Fredoka","Zen Maru Gothic",sans-serif;--fk:"Klee One","Zen Maru Gothic",serif;--r:22px;--sh:0 5px 0 rgba(79,138,76,.14),0 10px 22px rgba(61,51,36,.12);--toast:#4f8a4c;--toast-st:#fffdf5;--les-h:#4f8a4c;--les-b:#d6475a;--coin-bg:#fffdf5}
+body{background:radial-gradient(ellipse at 20% 0,rgba(140,196,127,.25),transparent 50%),radial-gradient(ellipse at 90% 100%,rgba(191,230,242,.4),transparent 50%),var(--bg)}
+.coin{box-shadow:inset 0 0 0 2px var(--line)}.coin svg{color:#c98a3a}
+.btn{border-radius:999px}
+.ib{background:var(--card);box-shadow:inset 0 0 0 2px var(--line);color:var(--acc)}
+.dots i{background:var(--line)}
+.spk{background:var(--acc);color:#fff;box-shadow:0 4px 0 #386a36;width:58px;height:58px}
+.qprompt{border:3px solid var(--line);box-shadow:none;background:var(--card)}
+.qtext{font-family:var(--fd);font-weight:400;font-size:clamp(20px,3.4vmin,30px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.word{font-family:var(--fk);font-weight:600;font-size:clamp(44px,10vmin,92px);letter-spacing:.12em;line-height:1.3;color:var(--ink)}
+.sent{font-family:var(--fk);font-weight:600;font-size:clamp(28px,5.6vmin,52px);line-height:1.6;letter-spacing:.04em}
+.sent .bx{font-style:normal;display:inline-grid;place-items:center;width:1.3em;height:1.3em;border:3px dashed var(--acc2);color:var(--acc2);border-radius:12px;margin:0 .1em;background:#fff3f1}
+.sent b{color:var(--acc2)}
+.ask{font-family:var(--fd);color:var(--acc);font-size:clamp(22px,4vmin,34px)}
+.ch{border:3px solid var(--line);border-radius:24px;box-shadow:0 6px 0 var(--line),var(--sh)}
+.pics .ch .emo{font-size:clamp(54px,12vmin,104px)}
+.pair{font-size:clamp(44px,9.5vmin,84px);letter-spacing:.1em;line-height:1.2}
+.words1 .ch{font-family:var(--fk);font-weight:600;font-size:clamp(24px,4.6vmin,40px);min-height:clamp(60px,10vmin,92px);letter-spacing:.06em}
+.kana1 .ch{font-family:var(--fk);font-weight:600;font-size:clamp(40px,8vmin,72px)}
+.bigemo{font-size:clamp(90px,22vmin,180px);line-height:1.1}
+.tile{font-family:var(--fk);font-weight:600;border:3px solid var(--line)}
+.kana .tile,.kana .oslot{min-width:clamp(56px,10vmin,84px);height:clamp(56px,10vmin,84px);font-size:clamp(30px,6vmin,50px)}
+.words .tile{font-size:clamp(22px,4vmin,36px);height:clamp(56px,9vmin,76px);padding:0 18px}
+.words .oslot{width:clamp(90px,18vmin,150px)}
+.tile.on{background:var(--acc)}
+.fbtxt{font-family:var(--fd);font-weight:400}
+.qfb{border-radius:28px 28px 0 0}
+.story{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 22px;max-width:640px;width:100%;box-shadow:var(--sh);background-image:linear-gradient(transparent 0 calc(100% - 2px),#ebe3c6 0);background-size:100% 2.3em;background-position:0 3.5em}
+.story h3{font-size:clamp(20px,3.4vmin,28px);color:var(--acc);line-height:2}
+.story p{font-family:var(--fk);font-weight:600;font-size:clamp(22px,4vmin,34px);line-height:2.3em;letter-spacing:.03em;line-height:1.9}
+.lx{font-family:var(--fk);font-weight:600;font-size:1.9em;text-align:center;background:#f1ecd6;border-radius:14px;padding:6px}
+
+/* ホーム */
+.home{padding:0}
+.home>*{margin-left:max(16px,3vw);margin-right:max(16px,3vw)}
+.hero{position:relative;margin:0!important;height:clamp(230px,42vh,380px);overflow:hidden;border-bottom:8px solid #6fae63}
+.forest{position:absolute;inset:0;width:100%;height:100%}
+.sign{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#a8743f;border:5px solid #6b4a2f;border-radius:14px;padding:4px 28px 8px;box-shadow:0 6px 0 rgba(0,0,0,.18);white-space:nowrap}
+.sign::before,.sign::after{content:"";position:absolute;top:100%;width:10px;height:26px;background:#6b4a2f}.sign::before{left:22%}.sign::after{right:22%}
+.sign b{font-family:var(--fd);font-weight:400;font-size:clamp(24px,5vmin,44px);color:#fff8e2;text-shadow:2px 2px 0 #6b4a2f}
+.hcoin{position:absolute;right:12px;top:14px}
+.hnote{position:absolute;left:12px;bottom:8px;background:rgba(255,253,245,.9);padding:2px 14px;border-radius:999px;font-family:var(--fd);font-size:.85em}
+.row2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:16px}
+.shelfb{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:22px;background:linear-gradient(160deg,#c98a4b,#a8743f);color:#fff8e2;box-shadow:0 6px 0 #6b4a2f,var(--sh);padding:8px;line-height:1.3}
+.shelfb:active{transform:translateY(4px);box-shadow:0 2px 0 #6b4a2f}
+.shelfb span{font-size:30px}.shelfb b{font-family:var(--fd);font-weight:400;font-size:1.1em}.shelfb small{font-size:.72em}
+.sec{font-size:clamp(20px,3.4vmin,28px);color:var(--acc);margin:24px 0 10px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.rc{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:4px solid #cfe3bd;border-radius:28px 28px 28px 8px;padding:14px 8px 12px;box-shadow:0 7px 0 #cfe3bd,var(--sh)}
+.rc:active{transform:translateY(5px);box-shadow:0 2px 0 #cfe3bd}
+.rc .emo{font-size:clamp(46px,9.5vmin,72px);line-height:1.1}
+.rc b{font-family:var(--fd);font-weight:400;font-size:1.05em;text-align:center}
+.leafs{display:flex;gap:4px}.leafs i{width:14px;height:14px;border-radius:0 60% 0 60%;background:#e6dfc6}.leafs i.on{background:var(--acc)}
+.hfoot{display:flex;justify-content:center;padding:28px 0 8px}
+.be{font-size:28px}
+.daily{border:3px solid var(--line);box-shadow:none}
+.lvb{border:3px solid var(--line)}
+.rhead{justify-content:center;font-family:var(--fd)}
+
+/* えほん */
+.cnote{text-align:center;font-family:var(--fd);margin-bottom:12px}
+.bshelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px 12px;max-width:860px;margin:0 auto;padding:14px;background:#a8743f;border-radius:18px;border:6px solid #6b4a2f}
+.book{aspect-ratio:3/4;border-radius:6px 14px 14px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;color:#fff;box-shadow:inset 8px 0 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.2);text-align:center}
+.book span{font-size:34px}.book b{font-family:var(--fd);font-weight:400;font-size:.9em;line-height:1.3}
+.book.c0{background:#d6475a}.book.c1{background:#4f8a4c}.book.c2{background:#3f7fb5}.book.c3{background:#e0932e}.book.c4{background:#8a63c2}
+.book.lock{background:#8a633a;color:#c9a57a;font-family:var(--fn);box-shadow:inset 8px 0 0 rgba(0,0,0,.14)}
+.page{max-width:680px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+.part{font-size:clamp(70px,16vmin,130px);line-height:1.1}
+.page .btn svg{width:26px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+.story{background-image:none}
+
+/* 年中さん向け */
+.beats .ch{font-size:clamp(26px,5.4vmin,48px)}
+.mdl{opacity:.55}.hd{color:var(--acc,#d6475a)}
+.ce{font-size:1.7em;line-height:1.2;margin-right:.3em;vertical-align:-.12em}
+.many{display:inline-block;max-width:3.2em;font-size:clamp(30px,6.6vmin,58px);line-height:1.25;word-break:break-all}
+.pics .pair{font-size:clamp(34px,7.4vmin,66px)}

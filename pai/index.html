@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="まなびの ひろば"><link rel="apple-touch-icon" href="../icon.png"><link rel="icon" href="../icon.png"><link rel="manifest" href="../manifest.webmanifest">
+<title>すべる牌あわせ</title>
+<meta name="claude:search" content="麻雀牌のペア消しパズル。6列8段の緑の盤で、縦か横に見通せる同じ牌をタップして消し、見通せないときは牌をすべらせてそろえる。リラックス・ふつう・むずかしいの3モード、ヒント、ひとつ戻す、ステージ制。木の台と竹の飾り。Mahjong tile slide-and-match puzzle game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@800&text=%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B%E4%BA%94%E5%85%AD%E4%B8%83%E5%85%AB%E4%B9%9D%E8%90%AC%E6%9D%B1%E5%8D%97%E8%A5%BF%E5%8C%97%E4%B8%AD%E7%99%BC&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light;--felt:#1f7a3d;--feltd:#125528;--wood:#dda06c;--ink:#3b1c10;--red:#c62d20;--blue:#1c3d99;--green:#178048;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='800'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .11' numOctaves='3' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .15 0 0 0 0 .05 0 0 0 .8 -.26'/%3E%3C/filter%3E%3Crect width='1600' height='800' filter='url(%23g)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+body{background:var(--grain),linear-gradient(#eebb88,var(--wood) 50%,#c67f4c);color:var(--ink);font:500 16px/1.5 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:100%;container-type:size;overflow:hidden;position:relative;touch-action:none}
+.in{--c:clamp(30px,min((100cqw - 40px)/6,(100cqh - 292px)/8),92px);height:100%;width:max(calc(var(--c)*6 + 16px),min(100cqw - 24px,330px));margin:auto;display:grid;grid-template:"h" auto "s" auto "b" auto "m" auto "k" auto/minmax(0,1fr);align-content:center;gap:8px}
+@container (max-height:560px) and (min-width:560px){.in{--c:clamp(30px,min((100cqh - 36px)/8,(100cqw - 350px)/6),92px);width:calc(var(--c)*6 + 336px);grid-template:"h b" auto "s b" auto "m b" auto "k b" auto/300px auto;column-gap:20px}}
+.round{border-radius:50%;display:grid;place-items:center;background:var(--grain),linear-gradient(#fde6b8,#e9b870);box-shadow:inset 0 2px 0 #fff5d8,inset 0 -4px 0 #b57c45,0 4px 8px #4a200a66;color:#7a3a1f}
+.round:active{transform:translateY(2px)}
+</style>
+</head>
+<body>
+<div id="app">
+<style>
+.bamboo{position:absolute;left:0;top:0;width:clamp(90px,18cqw,190px);pointer-events:none}
+header{grid-area:h;position:relative;height:84px;display:flex;align-items:flex-end;gap:10px}
+#back{flex:none;width:46px;height:46px;margin-bottom:8px}
+.sign{position:relative;flex:1;height:64px;border-radius:12px;background:var(--grain),linear-gradient(#fbe3ac,#eabf76);box-shadow:inset 0 2px 0 #fff3d0,inset 0 -4px 0 #bd8541,0 8px 14px #4a200a55;display:flex;align-items:center;padding:0 8px 3px 14px;gap:8px;font-size:13px;line-height:1.2}
+.sign b{display:block;font-size:19px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}
+.sign div{flex:1}
+.sign .now{flex:1.5;height:48px;border-radius:9px;background:linear-gradient(#7c2f22,#9a432b);box-shadow:inset 0 3px 6px #2c0e06aa,0 1px 0 #fff0c8;color:#ffe9c4;text-align:center;padding-top:3px}
+.now b{font-size:24px;line-height:1.15;color:#fff}
+.coin{flex:none;height:36px;margin-bottom:13px;display:flex;align-items:center;gap:5px;padding:0 12px 0 4px;border-radius:18px;background:#6d3a1f;color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
+.stage{grid-area:s;display:flex;justify-content:space-between;font-weight:800;font-size:17px;line-height:24px;padding:0 6px;color:#fff;text-shadow:0 1px 0 #6d3315,0 0 5px #6d3315,0 0 2px #6d3315}
+</style>
+<svg class="bamboo" viewBox="0 0 190 120" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M22-6C26 34 22 80 10 126" stroke="#3b7a34" stroke-width="13"/><path d="M19-6C23 34 19 80 7 126" stroke="#79b356" stroke-width="4"/><path d="M17 36l14 1M13 82l13 2" stroke="#24541f" stroke-width="3"/><path d="M26 34C50 24 78 24 104 12" stroke="#4d8a3c" stroke-width="4"/></g><g fill="#3f8a35"><path d="M60 24c10 20 26 30 46 32C102 38 84 26 60 24z"/><path d="M98 14c18 12 38 14 60 6-18-14-40-16-60-6z"/><path d="M40 28c0 20 8 34 24 46 4-18-6-36-24-46z"/></g><g fill="#6cb04c"><path d="M80 18c14 14 30 20 52 18-12-16-30-22-52-18z"/><path d="M96 14c12-12 28-18 48-16-10 14-28 20-48 16z"/><path d="M50 26c4 16 14 26 32 34-2-16-14-28-32-34z"/></g></svg>
+<main class="in">
+<header><button id="back" class="round" aria-label="モードを選ぶ"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M14 3L5 11l9 8" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="sign"><div>今まで<b id="best">0</b></div><div class="now">スコア<b id="score">0</b></div></div>
+<div class="coin"><svg width="28" height="28" viewBox="0 0 28 28" aria-label="コイン"><circle cx="14" cy="14" r="13" fill="#d98a09"/><circle cx="14" cy="13" r="12" fill="#ffd23c"/><circle cx="14" cy="13" r="9" fill="none" stroke="#e09a12" stroke-width="1.6"/><path d="M10 9h8v8h-8z" fill="#6d3a1f"/></svg><span id="coins">20</span></div></header>
+<div class="stage"><span id="mode">リラックス</span><span id="stage">ステージ 1</span></div>
+
+<style>
+.frame{grid-area:b;justify-self:center;align-self:center;padding:8px;border-radius:12px;background:linear-gradient(135deg,#ffe0a6,#d39650);box-shadow:inset 0 2px 0 #fff0cb,0 8px 18px #4a200a66}
+#bd{position:relative;width:calc(var(--c)*6);height:calc(var(--c)*8);border-radius:4px;box-shadow:inset 0 3px 10px #06240f;touch-action:none;
+background:repeating-linear-gradient(90deg,#0000 0 calc(var(--c) - 1px),#0b4a2055 calc(var(--c) - 1px) var(--c)),repeating-linear-gradient(#0000 0 calc(var(--c) - 1px),#0b4a2055 calc(var(--c) - 1px) var(--c)),radial-gradient(circle at 50% 40%,#2b9150,var(--felt) 55%,var(--feltd))}
+#bd:focus{outline:0}
+.t{position:absolute;left:0;top:0;width:var(--c);height:var(--c);padding:1px 1px 0;transition:transform .16s;cursor:grab}
+.t.mv{transition:none;z-index:3}
+.t>div{height:calc(100% - 1px);border-radius:14%;background:linear-gradient(150deg,#fff,#f4f3ec 60%,#e6e6df);box-shadow:inset 0 calc(var(--c)*-.06) 0 #b9c9e0,0 calc(var(--c)*.045) 0 #1d9a4c,0 5px 5px #062a1266;padding:3% 5% 9%}
+.t svg{display:block;width:100%;height:100%;pointer-events:none}
+.t text{font-family:"Kaisei Tokumin","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;text-anchor:middle}
+.t.sel>div{background:linear-gradient(150deg,#fffbe0,#ffe88a);box-shadow:inset 0 calc(var(--c)*-.06) 0 #e0aa28,0 0 0 3px #ffc52e,0 5px 8px #062a1299}
+.t.sel{z-index:2}
+.t.hint>div{animation:glow .9s infinite alternate;background:linear-gradient(150deg,#fffbe0,#ffe88a)}
+@keyframes glow{to{box-shadow:inset 0 calc(var(--c)*-.06) 0 #e0aa28,0 0 0 4px #ffc52e}}
+.t.cur>div{outline:3px solid #ffc52e;outline-offset:-3px}
+.t.no>div{animation:no .3s}
+@keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.t.bye{pointer-events:none;z-index:4}.t.bye>div{animation:bye .42s forwards}
+@keyframes bye{35%{transform:scale(1.14);opacity:1}100%{transform:scale(.3) rotate(20deg);opacity:0}}
+#gh{position:absolute;left:0;top:0;width:var(--c);height:var(--c);border:3px dashed #ffe05a;border-radius:16%;pointer-events:none;z-index:4;box-shadow:0 0 0 2px #7c2f22}
+#pop{position:absolute;left:0;top:0;white-space:nowrap;font-weight:800;font-size:30px;line-height:1;color:#fff;-webkit-text-stroke:6px #7c2f22;paint-order:stroke fill;pointer-events:none;opacity:0;z-index:5}
+#pop.go{animation:pop .9s}
+@keyframes pop{0%{opacity:0;margin-top:10px}20%{opacity:1}70%{opacity:1}100%{opacity:0;margin-top:-34px}}
+#msg{grid-area:m;margin:0;min-height:20px;font-size:14px;line-height:20px;font-weight:800;text-align:center;text-wrap:balance}
+.ctl{grid-area:k;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;height:78px}
+.ctl .round{width:56px;height:56px}
+#hint{position:relative;width:74px;height:74px}
+#hn{position:absolute;right:-8px;top:-2px;min-width:28px;height:28px;padding:0 6px;border-radius:14px;background:#2f9e3b;color:#fff;font-weight:800;font-size:16px;line-height:28px;text-align:center;box-shadow:0 2px 3px #0005}
+#hn.pay{background:#a8560f}
+#undo:disabled{opacity:.45;cursor:default}
+#undo.call{box-shadow:0 0 0 4px #ffc52e,0 4px 8px #4a200a66}
+</style>
+<div class="frame"><div id="bd" tabindex="0" role="application" aria-label="牌の盤。矢印で移動、Enterで選ぶ、Shiftと矢印ですべらせる"></div></div>
+<p id="msg" aria-live="polite">同じ牌を2つずつ消そう。なぞるとすべります。</p>
+<div class="ctl"><button id="undo" class="round" aria-label="ひとつ戻す"><svg width="28" height="26" viewBox="0 0 28 26"><path d="M10 3L4 9l6 6M5 9h12a7 7 0 010 14H9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button id="hint" class="round" aria-label="ヒント"><svg width="36" height="42" viewBox="0 0 36 42"><path d="M18 2a14 14 0 00-8 25c2 2 2 3 2 5h12c0-2 0-3 2-5A14 14 0 0018 2z" fill="currentColor"/><path d="M12 35h12v5H12z" fill="currentColor"/><path d="M13 15l5 5 5-5M18 20v11" stroke="#f3cd90" stroke-width="2.6" fill="none"/></svg><span id="hn">5</span></button>
+<button id="pause" class="round" aria-label="一時停止"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M5 3v18M17 3v18" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></button></div>
+</main></div>
+
+<style>
+dialog{border:0;padding:24px 22px;width:min(340px,calc(100vw - 40px));max-height:calc(100% - 32px);overflow:auto;border-radius:18px;color:var(--ink);background:linear-gradient(#fdeabc,#edc680);box-shadow:inset 0 2px 0 #fff6db,inset 0 -5px 0 #bd8541,0 18px 50px #2008}
+dialog::backdrop{background:#0b2a15bf}
+dialog h2{margin:0 0 8px;font-size:26px;line-height:1.2;text-align:center;font-weight:800}
+dialog p{margin:0 0 8px;text-align:center}
+dialog ul{margin:0 0 12px;padding-left:1.2em;font-size:15px}
+dialog button{display:block;width:100%;min-height:50px;margin-top:10px;padding:8px 14px;border-radius:12px;font-weight:800;background:#fff3d0;box-shadow:inset 0 -3px 0 #d6a55c}
+dialog button.main{background:var(--felt);color:#fff;box-shadow:inset 0 -4px 0 var(--feltd)}
+#modes button{display:flex;justify-content:space-between;align-items:center;text-align:left;line-height:1.3}
+#modes small{font-size:13px;font-weight:500;text-align:right}
+#pts{display:block;font-size:50px;line-height:1.15;font-weight:800;color:var(--red)}
+</style>
+<dialog id="dMode" aria-label="モード"><h2>モードを選ぶ</h2><div id="modes"></div></dialog>
+<dialog id="dPause" aria-label="一時停止"><h2>ひとやすみ</h2><ul><li>縦か横にならんだ同じ牌は、間に牌がなければタップで消える。</li><li>牌はなぞって縦横にすべらせられる。くっついた先の牌もいっしょに動く。</li><li>すべらせた牌がそろわないときは元の場所に戻る。</li><li>時間制限なし。全部消したら次のステージへ。</li></ul>
+<button class="main" id="go">つづける</button><button id="snd"></button><button id="again">この盤を最初から</button></dialog>
+<dialog id="dStuck" aria-label="手づまり"><h2>手づまりです</h2><p>消せる牌がなくなりました。</p><button class="main" id="sUndo">ひとつ戻す</button><button id="sMix">残りの牌をまぜる</button></dialog>
+<dialog id="dWin" aria-label="ステージクリア"><h2 id="wh"></h2><p>スコア<span id="pts"></span><span id="ws"></span></p><button class="main" id="next">次のステージへ</button></dialog>
+
+<script>window.KIROKU={"id": "pai", "keys": ["paiawase-v1"], "site": 1};/* kiroku.js が読みこめないときも、アプリは始める */addEventListener("load",()=>{if(window.__kiroku)return;(async()=>{for(const s of [...document.querySelectorAll('script[type="text/kiroku"]')]){const n=document.createElement("script");if(s.dataset.type)n.type=s.dataset.type;if(s.dataset.src){const p=new Promise(r=>{n.onload=n.onerror=r});n.src=s.dataset.src;s.after(n);await p}else{n.textContent=s.textContent;s.after(n)}}})()});</script>
+<script src="../kiroku.js"></script>
+<script type="text/kiroku">
+{
+const $=i=>document.getElementById(i),W=6,H=8,N=48,KEY='paiawase-v1';
+const MODES=[['relax','リラックス',12,'同じ牌が多め'],['normal','ふつう',16,'牌の種類が増える'],['hard','むずかしい',20,'2枚だけの牌が多い']];
+
+// 牌の絵 0-8 筒子, 9-17 索子, 18-26 萬子, 27-30 風牌, 31 中, 32 發, 33 白
+const R='#c62d20',B='#1c3d99',V='#178048',K='#1d2024';
+const pin=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r*.7}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${r*.45}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r*.16}" fill="#fff"/>`;
+const bam=(x,y,h,c,a=0)=>`<g transform="translate(${x} ${y})rotate(${a})" fill="${c}"><path d="M-3.4 ${-h/2}h6.8l-1.4 3v${h/2-5}l1.4 2h-6.8l1.4-2v${5-h/2}zM-3.4 ${h/2}h6.8l-1.4-3v${5-h/2}l1.4-2h-6.8l1.4 2v${h/2-5}z"/></g>`;
+const grid=(xs,ys)=>ys.flatMap(y=>xs.map(x=>[x,y]));
+const PIN=[null,[[30,16],[30,44]],[[14,14],[30,30],[46,46]],grid([18,42],[17,43]),[...grid([15,45],[15,45]),[30,30]],[...grid([20,40],[11]),...grid([20,40],[31,48])],[[14,9],[30,14],[46,19],...grid([20,40],[34,50])],grid([21,39],[8.5,23,37.5,52]),grid([12,30,48],[12,30,48])];
+const PR=[0,11,8.5,10,8.5,8,7,6.6,7.4];
+const PC=[0,i=>i?B:V,i=>[B,R,V][i],i=>i%3?V:B,i=>i===4?R:i%3?V:B,i=>i<2?V:R,i=>i<3?V:R,()=>B,i=>[V,R,B][i/3|0]];
+const bird=`<path d="M6 45l18-9 5 6-16 11z" fill="${V}"/><path d="M14 38C12 22 22 10 35 10c9 0 14 6 13 13-1 13-9 23-20 23-7 0-13-3-14-8z" fill="${B}"/><path d="M24 40c12 4 23-3 24-16-10-1-23 3-24 16z" fill="${R}"/><path d="M17 33c8-6 17-3 19 5-7 6-16 4-19-5z" fill="${V}"/><path d="M47 17l9 4-9 4z" fill="#e59a18"/><circle cx="40" cy="18" r="3.4" fill="#fff"/><circle cx="40.6" cy="18" r="1.7" fill="${K}"/><path d="M29 45v11M36 43v13M24 56h18" stroke="${K}" stroke-width="2.4"/>`;
+const SOU=[()=>bird,()=>bam(30,15,25,V)+bam(30,45,25,B),()=>bam(30,15,25,V)+bam(17,45,25,V)+bam(43,45,25,V),()=>grid([18,42],[15,45]).map(p=>bam(...p,25,V)).join(''),()=>grid([12,48],[15,45]).map(p=>bam(...p,25,V)).join('')+bam(30,30,27,R),()=>grid([13,30,47],[15,45]).map(p=>bam(...p,25,V)).join(''),()=>bam(30,9,17,R)+grid([13,30,47],[30,51]).map(p=>bam(...p,17,V)).join(''),()=>[[10,15,0],[23,15,-22],[37,15,22],[50,15,0],[10,45,0],[23,45,22],[37,45,-22],[50,45,0]].map(([x,y,a])=>bam(x,y,25,V,a)).join(''),()=>grid([13,30,47],[9,30,51]).map((p,i)=>bam(...p,17,i%3===1?R:V)).join('')];
+const big=(t,c)=>`<text x="30" y="47" font-size="48" fill="${c}">${t}</text>`;
+const face=k=>k===0?pin(30,30,22,V)+`<circle cx="30" cy="30" r="9" fill="${R}"/><circle cx="30" cy="30" r="3.4" fill="#fff"/>`:k<9?PIN[k].map(([x,y],i)=>pin(x,y,PR[k],PC[k](i))).join(''):k<18?SOU[k-9]():k<27?`<text x="30" y="30" font-size="33" fill="${B}">${'一二三四五六七八九'[k-18]}</text><text x="30" y="57" font-size="25" fill="${R}">萬</text>`:k<31?big('東南西北'[k-27],K):k===31?big('中',R):k===32?big('發',V):`<rect x="9" y="7" width="42" height="46" rx="4" fill="none" stroke="${B}" stroke-width="3.4"/><rect x="15" y="13" width="30" height="34" rx="2" fill="none" stroke="${B}" stroke-width="1.6"/>`;
+const NAME=k=>k<9?`${k+1}筒`:k<18?`${k-8}索`:k<27?`${k-17}萬`:'東南西北中發白'[k-27];
+
+// ルール: 盤は48マス、-1が空き。向き 0右 1左 2下 3上
+const STEP=[1,-1,W,-W];
+const RAY=Array.from({length:N},(_,i)=>{const r=i/W|0,c=i%W;return [W-1-c,c,H-1-r,r].map((n,d)=>Array.from({length:n},(_,k)=>i+STEP[d]*(k+1)))});
+const see=(b,i,d)=>{for(const j of RAY[i][d])if(b[j]>=0)return j;return -1};
+const mates=(b,i)=>{const o=[];for(let d=0;d<4;d++){const j=see(b,i,d);if(j>=0&&b[j]===b[i])o.push(j)}return o};
+function push(b,i,d){const g=[i];let max=0,hit=false;for(const j of RAY[i][d]){if(b[j]>=0){if(max)break;g.push(j)}else max++}return {g,max}}
+function slid(b,g,d,n){const o=b.slice(),v=g.map(i=>b[i]);g.forEach(i=>o[i]=-1);g.forEach((i,k)=>o[i+STEP[d]*n]=v[k]);return o}
+// 打てる手を全部さがす。すべらせた後は、動かした向きと直角の方向だけ見れば足りる
+function moves(b,one){const o=[];
+  for(let i=0;i<N;i++){const k=b[i];if(k<0)continue;
+    for(const d of[0,2]){const j=see(b,i,d);if(j>=0&&b[j]===k){o.push({i,j,n:0});if(one)return o}}
+    for(let d=0;d<4;d++){const{g,max}=push(b,i,d);for(let n=1;n<=max;n++){const p=i+STEP[d]*n;for(const e of d<2?[2,3]:[0,1]){const j=see(b,p,e);if(j>=0&&b[j]===k){o.push({i,j,d,n,g});if(one)return o}}}}}
+  return o}
+const play=(b,m)=>{let o=m.n?slid(b,m.g,m.d,m.n):b.slice();o[m.n?m.i+STEP[m.d]*m.n:m.i]=-1;o[m.j]=-1;return o};
+// ランダムに最後まで打ってみて、解けた手順の1手目を返す
+function solve(b,ms){const t=performance.now();let left=0;for(const k of b)if(k>=0)left++;if(!left)return {};
+  do{let x=b,first=null;for(let n=left;n;n-=2){const m=moves(x);if(!m.length)break;const taps=m.filter(q=>!q.n),s=taps.length&&Math.random()<.6?taps:m,q=s[Math.random()*s.length|0];first??=q;x=play(x,q);if(n===2)return first}}while(performance.now()-t<ms);return null}
+const mix=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function make(kinds){for(let t=0;;t++){const ks=mix([...Array(34).keys()]).slice(0,Math.max(12,kinds-(t/25|0))),pairs=Array.from({length:N/2},(_,i)=>ks[i%ks.length]),b=mix(pairs.flatMap(k=>[k,k]));if(moves(b,true).length&&solve(b,40))return b}}
+const kindsFor=(m,st)=>MODES.find(x=>x[0]===m)[2]+Math.min(4,st/3|0);
+
+let S,E=[],D=null,sel=null,cur=-1,ac;
+const M=()=>S.m[S.mode];
+const newM=m=>({stage:1,score:0,best:0,base:0,won:false,init:null,b:null,hist:[]});
+function fresh(){S={mode:'relax',coins:20,hints:5,snd:true,m:Object.fromEntries(MODES.map(x=>[x[0],newM()]))}}
+const okB=b=>Array.isArray(b)&&b.length===N&&b.every(k=>Number.isInteger(k)&&k>=-1&&k<34);
+const valid=s=>s&&MODES.every(([k])=>{const m=s.m?.[k];return m&&['stage','score','best','base'].every(q=>Number.isFinite(m[q]))&&Array.isArray(m.hist)&&(m.b===null||okB(m.b)&&okB(m.init))})&&s.m[s.mode]&&Number.isFinite(s.coins)&&Number.isFinite(s.hints);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+function tone(f,t=0,v=.2,l=.12){if(!S.snd)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type='triangle';o.frequency.setValueAtTime(f,n);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+l);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+l)}catch{}}
+
+const Bd=$('bd'),at=i=>`translate(calc(var(--c)*${i%W}),calc(var(--c)*${i/W|0}))`;
+const say=t=>$('msg').textContent=t;
+function build(){Bd.innerHTML='<div id="gh" hidden></div><div id="pop"></div>';E=M().b.map((k,i)=>{if(k<0)return null;const e=document.createElement('div');e.className='t';e.innerHTML=`<div><svg viewBox="0 0 60 60" role="img" aria-label="${NAME(k)}">${face(k)}</svg></div>`;e.style.transform=at(i);Bd.append(e);return e})}
+function mark(){E.forEach((e,i)=>{if(e){e.classList.toggle('sel',!!sel&&(sel.i===i||sel.o.includes(i)));e.classList.toggle('cur',i===cur)}})}
+function unhint(){E.forEach(e=>e?.classList.remove('hint'));$('gh').hidden=true;$('undo').classList.remove('call')}
+function info(){const m=M();$('best').textContent=m.best;$('score').textContent=m.score;$('coins').textContent=S.coins;$('stage').textContent='ステージ '+m.stage;$('mode').textContent=MODES.find(x=>x[0]===S.mode)[1];$('hn').textContent=S.hints||'10枚';$('hn').classList.toggle('pay',!S.hints);$('undo').disabled=!m.hist.length||m.won}
+function open(){const m=M();sel=D=null;if(!m.b){m.init=make(kindsFor(S.mode,m.stage));m.b=m.init.slice();m.hist=[];m.base=m.score;m.won=false}build();info();save();check()}
+function check(){const m=M();if(m.won)return win();if(!moves(m.b,true).length){tone(196,0,.15,.3);if(!$('dStuck').open)$('dStuck').showModal();$('sUndo').hidden=!m.hist.length}}
+
+// 盤を動かす・戻す
+function shift(g,d,n){const m=M(),es=g.map(i=>E[i]);m.b=slid(m.b,g,d,n);g.forEach(i=>E[i]=null);g.forEach((i,k)=>{const p=i+STEP[d]*n;E[p]=es[k];es[k].style.transform=at(p)})}
+function drop(){if(!sel)return;if(sel.back){const{g,d,n}=sel.back;shift(g.map(i=>i+STEP[d]*n),d^1,n)}sel=null;mark()}
+function clear(i,j,before,slide){const m=M(),pts=slide?15:10;m.hist.push({b:before,s:m.score});m.score+=pts;
+  for(const k of[i,j]){const e=E[k];e.classList.remove('sel','hint','cur','mv');e.classList.add('bye');setTimeout(()=>e.remove(),420);E[k]=null;m.b[k]=-1}
+  const q=$('pop');q.textContent='+'+pts;q.style.transform=`translate(calc(var(--c)*${((i%W)+(j%W))/2+.5} - 50%),calc(var(--c)*${((i/W|0)+(j/W|0))/2+.3}))`;q.classList.remove('go');void q.offsetWidth;q.classList.add('go');
+  const c=m.hist.length;tone(523*2**([0,2,4,7,9][c%5]/12),0,.18,.16);tone(784*2**([0,2,4,7,9][c%5]/12),.07,.14,.2);
+  sel=null;say(' ');if(m.b.every(k=>k<0)){m.won=true;m.score+=50;S.coins+=10;S.hints++;[523,659,784,1047].forEach((f,k)=>tone(f,.2+k*.11,.18,.3))}
+  m.best=Math.max(m.best,m.score);mark();info();save();setTimeout(()=>{if(m===M())check()},m.won?500:0)}
+function tap(i){unhint();const b=M().b;if(sel){if(sel.o.includes(i)){const s=sel;return clear(s.i,i,s.before,!!s.back)}const same=sel.i===i&&!sel.back;drop();if(same)return}
+  if(b[i]<0)return;const o=mates(b,i);if(o.length===1)return clear(i,o[0],b.slice(),false);
+  if(o.length){sel={i,o,before:b.slice()};mark();say('どの牌と消すか、選んでください。');return}
+  const e=E[i];e.classList.remove('no');void e.offsetWidth;e.classList.add('no');tone(170,0,.12,.1);say('ここからは見通せません。すべらせてみよう。')}
+function slide(i,g,d,n){const before=M().b.slice(),p=i+STEP[d]*n;shift(g,d,n);const o=mates(M().b,p);
+  if(o.length===1)return clear(p,o[0],before,true);
+  if(o.length){sel={i:p,o,before,back:{g,d,n}};mark();say('どの牌と消すか、選んでください。');return}
+  shift(g.map(k=>k+STEP[d]*n),d^1,n);tone(170,0,.1,.1);say('そろわなかったので、元に戻しました。')}
+
+// 指・マウス
+const cell=()=>Bd.clientWidth/W;
+Bd.addEventListener('pointerdown',e=>{if(D||e.button||M().won)return;const r=Bd.getBoundingClientRect(),c=(e.clientX-r.left)/cell()|0,q=(e.clientY-r.top)/cell()|0,i=Math.min(H-1,q)*W+Math.min(W-1,c);cur=-1;mark();D={i,id:e.pointerId,x:e.clientX,y:e.clientY,d:-1,n:0,g:[],far:0};Bd.setPointerCapture(e.pointerId)});
+const rest=()=>{D.g.forEach(i=>{E[i].classList.remove('mv');E[i].style.transform=at(i)});D.g=[]};
+Bd.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;const x=e.clientX-D.x,y=e.clientY-D.y,u=cell();D.far=Math.max(D.far,Math.hypot(x,y));if(D.far<8)return;
+  if(!D.go){D.go=true;unhint();drop()}
+  if(M().b[D.i]<0)return;
+  if(D.ax==null||Math.max(Math.abs(D.ax?y:x),0)<u*.25)D.ax=Math.abs(y)>Math.abs(x)?1:0;
+  const v=D.ax?y:x,d=D.ax*2+(v<0?1:0);if(d!==D.d){rest();D.d=d;const p=push(M().b,D.i,d);D.max=p.max;D.g=p.g;D.g.forEach(i=>E[i].classList.add('mv'))}
+  const off=Math.min(Math.abs(v),D.max*u),s=(v<0?-off:off);D.g.forEach(i=>E[i].style.transform=`translate(${i%W*u+(D.ax?0:s)}px,${(i/W|0)*u+(D.ax?s:0)}px)`);
+  const n=Math.round(off/u);if(n!==D.n){D.n=n;const o=n?mates(slid(M().b,D.g,d,n),D.i+STEP[d]*n).map(j=>{const k=D.g.indexOf(j-STEP[d]*n);return k>=0?D.g[k]:j}):[];E.forEach((t,j)=>t?.classList.toggle('sel',o.includes(j)))}});
+function up(e,ok){if(!D||e.pointerId!==D.id)return;const q=D;if(q.go)rest();D=null;mark();if(!ok)return;if(!q.go)tap(q.i);else if(q.n)slide(q.i,push(M().b,q.i,q.d).g,q.d,q.n)}
+Bd.addEventListener('pointerup',e=>up(e,true));Bd.addEventListener('pointercancel',e=>up(e,false));
+Bd.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});addEventListener('contextmenu',e=>e.preventDefault());
+
+// キーボード
+Bd.addEventListener('keydown',e=>{if(D||M().won)return;const d={ArrowRight:0,ArrowLeft:1,ArrowDown:2,ArrowUp:3}[e.key];const b=M().b;if(cur<0||b[cur]<0&&!sel)cur=b.findIndex(k=>k>=0);
+  if(d!=null&&e.shiftKey){drop();const p=push(b,cur,d);for(let n=1;n<=p.max;n++)if(mates(slid(b,p.g,d,n),cur+STEP[d]*n).length){slide(cur,p.g,d,n);e.preventDefault();return}say('そちらにすべらせても、そろいません。')}
+  else if(d!=null){const j=see(b,cur,d);if(j>=0)cur=j;mark()}else if(e.key==='Enter'||e.key===' ')tap(cur);else return;e.preventDefault()});
+
+// ボタン
+function undo(){const m=M();if(D)return;drop();unhint();const h=m.hist.pop();if(!h)return;m.b=h.b;m.score=h.s;build();info();save();tone(300,0,.12,.1);say('ひとつ戻しました。')}
+$('undo').onclick=undo;
+$('hint').onclick=()=>{const m=M();if(D||m.won)return;drop();unhint();if(!S.hints&&S.coins<10){say('コインが足りません。ステージをクリアするともらえます。');return}
+  const h=solve(m.b,600);if(!h){say('この先は行き止まりかも。ひとつ戻してみよう。');$('undo').classList.add('call');return}
+  if(S.hints)S.hints--;else S.coins-=10;[h.i,h.j].forEach(i=>E[i].classList.add('hint'));
+  if(h.n){const g=$('gh');g.hidden=false;g.style.transform=at(h.i+STEP[h.d]*h.n);say('光っている牌を、点線の場所まですべらせよう。')}else say('光っている2つの牌を消せます。');tone(880,0,.12,.2);info();save()};
+$('pause').onclick=()=>{$('snd').textContent='効果音：'+(S.snd?'オン':'オフ');$('dPause').showModal()};$('go').onclick=()=>$('dPause').close();
+$('snd').onclick=()=>{S.snd=!S.snd;$('snd').textContent='効果音：'+(S.snd?'オン':'オフ');save();tone(660)};
+$('again').onclick=()=>{const m=M();$('dPause').close();if(m.won)return;m.b=m.init.slice();m.score=m.base;m.hist=[];open()};
+$('back').onclick=()=>{$('modes').innerHTML=MODES.map(([k,n,,t])=>`<button data-m="${k}"${k===S.mode?' class="main"':''}>${n}<small>ステージ ${S.m[k].stage}<br>${t}</small></button>`).join('');$('dMode').showModal()};
+$('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;$('dMode').close();if(b.dataset.m===S.mode)return;drop();S.mode=b.dataset.m;say(' ');open()};
+$('sUndo').onclick=()=>{$('dStuck').close();undo();check()};
+$('sMix').onclick=()=>{const m=M(),ks=m.b.filter(k=>k>=0);let pos=m.b.flatMap((k,i)=>k>=0?[i]:[]),b;for(let t=0;t<400;t++){if(t>60)pos=mix([...Array(N).keys()]).slice(0,ks.length);mix(ks);b=Array(N).fill(-1);pos.forEach((p,i)=>b[p]=ks[i]);if(solve(b,8))break}m.hist=[];m.b=b;$('dStuck').close();say('残りの牌をまぜました。');open()};
+function win(){const m=M();$('wh').textContent=`ステージ ${m.stage} クリア！`;$('pts').textContent=m.score;$('ws').textContent='コイン10枚とヒント1回をもらいました';if(!$('dWin').open)$('dWin').showModal()}
+$('next').onclick=()=>{const m=M();$('dWin').close();m.stage++;m.b=null;say(' ');open()};
+for(const d of['dStuck','dWin'])$(d).addEventListener('cancel',e=>e.preventDefault());
+
+function start(d){let p=valid(d)?d:null;if(!p)try{const l=JSON.parse(localStorage.getItem(KEY));if(valid(l))p=l}catch{}if(p)S=p;else fresh();open()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>

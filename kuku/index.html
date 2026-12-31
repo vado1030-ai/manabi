@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="まなびの ひろば"><link rel="apple-touch-icon" href="../icon.png"><link rel="icon" href="../icon.png"><link rel="manifest" href="../manifest.webmanifest">
+<title>九九ホームラン</title>
+<meta name="claude:search" content="九九（かけざん）を野球で練習する3Dゲーム。ピッチャーの球が届く前に3つの答えから正解をタップすると打球が飛び、速く答えるほど飛距離がのびる。夜のスタジアム、10球勝負、段をまぜるランダム勝負、60秒タイムトライアル、苦手ノック、九九ずかん、バットとユニフォームの着せかえつき。Multiplication tables baseball home run game for second graders.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,900;1,800&family=Dela+Gothic+One&family=M+PLUS+1p:wght@500;800;900&display=swap">
+<style>
+:root{color-scheme:dark;--night:#070d18;--chalk:#f6f3ea;--ink:#111a2b;--red:#d8122b;--deep:#8f0a1c;--sun:#ffd23e;--glass:rgba(7,13,24,.80);--line:rgba(255,255,255,.18);--dela:"Dela Gothic One","Noto Sans JP",sans-serif;--body:"M PLUS 1p","Noto Sans JP",sans-serif;--num:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--night);color:#fff;font:800 16px/1.45 var(--body);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+#vig{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#070d18a8,#070d1800 22%),linear-gradient(0deg,#070d18a0,#070d1800 24%)}
+#vig{transition:opacity .3s}.fly #vig{opacity:.4}
+svg.i{width:1.15em;height:1.15em;vertical-align:-.2em;fill:currentColor;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="夜の野球場"></canvas><div id="vig"></div>
+
+<style>
+#load{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;background:radial-gradient(90% 60% at 50% 100%,#1c4a24,#0b2016 45%,#070d18);transition:opacity .5s}
+#load.off{opacity:0;pointer-events:none}
+#load b{font:400 clamp(38px,11vw,64px)/1.05 var(--dela)}
+#load i{display:block;width:min(260px,70vw);height:14px;border-radius:7px;background:#ffffff26;overflow:hidden}
+#load i::before{content:"";display:block;height:100%;width:var(--p,6%);background:var(--red);transition:width .3s}
+</style>
+<div id="load" role="status"><b>九九<br>ホームラン</b><i></i><span id="loadT">グラウンドを せいび しています</span></div>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;padding:10px 12px 12px;max-width:900px;margin:auto}
+#hud button{pointer-events:auto}
+.top{display:flex;align-items:stretch;gap:6px}
+.tv{background:var(--glass);border-top:3px solid var(--red);padding:5px 12px 6px;line-height:1.1}
+.tv small{display:block;font-size:13px;color:#cfd8e8}
+.tv b{font:900 34px/1 var(--num);font-variant-numeric:tabular-nums}
+#sc{flex:1}#sc b{font-size:42px}
+#quit{width:46px;background:var(--glass);border-top:3px solid var(--line);display:grid;place-items:center;font-size:20px}
+.dots{display:flex;gap:5px;margin-top:6px}.dots i{flex:1;height:9px;border-radius:5px;background:#ffffff2e}
+.dots i.o{background:#48d06a}.dots i.h{background:var(--sun)}.dots i.x{background:#e8384d}.dots i.now{outline:2px solid #fff}
+#ques{align-self:center;margin-top:10px;text-align:center;transition:opacity .15s}
+#ques.off{opacity:0}
+#zone{position:absolute;left:0;top:0;display:grid;place-items:center;border:3px solid #ffffffe6;border-radius:3px;background:linear-gradient(#ffffff40,#ffffff40) 33.3% 0/1.5px 100% no-repeat,linear-gradient(#ffffff40,#ffffff40) 66.7% 0/1.5px 100% no-repeat,linear-gradient(#ffffff40,#ffffff40) 0 33.3%/100% 1.5px no-repeat,linear-gradient(#ffffff40,#ffffff40) 0 66.7%/100% 1.5px no-repeat,#07101f8c;box-shadow:0 0 0 1px #0008,0 0 24px #0009;transition:opacity .15s}
+#zone.off{opacity:0}#zone.wait{opacity:.42}
+#qt{font:900 58px/1 var(--body);letter-spacing:-.03em;white-space:nowrap;text-shadow:0 2px 0 #0a1322,0 0 14px #02060e,0 0 4px #02060e}
+#zone.pop #qt{animation:pop .28s cubic-bezier(.2,1.6,.4,1)}
+#zone.gold{border-color:var(--sun);box-shadow:0 0 26px #ffb000aa}#zone.gold #qt{color:var(--sun)}
+@keyframes pop{from{transform:scale(1.7);opacity:0}}
+#gau{position:relative;width:min(340px,80vw);height:22px;margin:8px auto 0;background:#02060ecc;border:2px solid #fff;border-radius:4px}
+#gau i{position:absolute;inset:0;transform-origin:0 50%;background:linear-gradient(90deg,#e8384d,#f08a24 36%,#ffd23e 62%,#fff 100%)}
+#gau u{position:absolute;top:-4px;bottom:-4px;width:3px;background:#fff;box-shadow:0 0 0 1px #000}
+#gau u::after{content:"ホームラン ライン";position:absolute;top:28px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;text-shadow:0 1px 3px #000,0 0 6px #000}
+#can{font:italic 800 32px/1 var(--num);text-shadow:0 2px 6px #000;margin-top:22px}
+#can span{font:800 15px var(--body)}
+.sp{flex:1}
+#combo{align-self:flex-end;font:400 22px/1.1 var(--dela);text-align:right;color:var(--sun);text-shadow:0 2px 0 #5a2500,0 0 14px #000;margin-bottom:10px}
+#combo small{display:block;font:800 14px var(--body);color:#fff}
+#ans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;transition:transform .2s,opacity .2s}
+#ans.off{opacity:.0;transform:translateY(30px)}#ans.off button{pointer-events:none}
+#ans button{position:relative;height:clamp(96px,17vh,140px);border-radius:22px;color:var(--ink);font:900 clamp(48px,14vw,70px)/1 var(--body);letter-spacing:-.03em;background:radial-gradient(90% 90% at 38% 22%,#fff,#f1ece0 55%,#c9c0ae);box-shadow:0 6px 0 #8d8371,0 12px 22px #000a,inset 0 2px 0 #fff;overflow:hidden}
+#ans button::before,#ans button::after{content:"";position:absolute;top:-30%;width:70%;height:160%;border-radius:50%;border:3px dashed #d0142e;opacity:.55}
+#ans button::before{right:88%}#ans button::after{left:88%}
+#ans button:active{transform:translateY(5px);box-shadow:0 1px 0 #8d8371}
+#ans button.ok{background:linear-gradient(#ffe98c,#ffc21f);box-shadow:0 0 0 5px #fff,0 0 34px #ffc21f}
+#ans button.ng{background:#7d8390;color:#e4e6ea;animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#call{position:fixed;left:0;right:0;top:23%;text-align:center;pointer-events:none;padding:0 10px}
+#call b{display:block;white-space:pre-line;word-break:keep-all;font:400 clamp(44px,13.5vw,104px)/1.02 var(--dela);color:#fff;-webkit-text-stroke:.16em var(--c,#d8122b);paint-order:stroke fill;filter:drop-shadow(0 6px 0 #0008);animation:slam .32s cubic-bezier(.2,1.5,.4,1)}
+#call span{display:inline-block;margin-top:4px;font:italic 800 clamp(58px,17vw,120px)/1 var(--num);color:var(--sun);text-shadow:0 4px 0 #5a2500,0 0 24px #000;font-variant-numeric:tabular-nums}
+#call em{display:block;font:800 18px var(--body);text-shadow:0 1px 4px #000,0 0 10px #000}
+[data-cam=hero] #call{top:60%}
+[data-cam=impact] #call{opacity:0}
+@media(min-aspect-ratio:11/10){#call{top:15%}[data-cam=fly] #call.hr span{display:none}}
+@keyframes slam{from{transform:scale(2.4) rotate(-5deg);opacity:0}}
+#learn{position:fixed;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;background:var(--chalk);color:var(--ink);border-radius:10px;border-top:8px solid var(--red);padding:12px 16px 14px;text-align:center;pointer-events:auto;box-shadow:0 14px 40px #000b;animation:up .25s}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+#learn h2{margin:0;font:900 clamp(44px,13vw,60px)/1.05 var(--body)}#learn h2 em{font-style:normal;color:var(--red)}
+#learn p{margin:2px 0 8px;font-size:22px}
+#dotsA{display:grid;gap:3px;justify-content:center;margin:0 auto 12px}
+#dotsA i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a96,var(--red) 60%,var(--deep))}
+</style>
+<div id="hud" hidden>
+  <div class="top"><div class="tv" id="sc"><small>トータルスコア</small><b id="score">0</b></div><div class="tv" id="cnt"><small id="cntL">たま</small><b id="cntV">1/10</b></div><button id="quit" aria-label="とめる"><svg class="i" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>
+  <div class="dots" id="dots"></div>
+  <div id="ques" class="off"><div id="gau"><i id="bar"></i><u id="hrl"></u></div><div id="can"><span>いま うてば</span> <b id="canv">150</b>m</div></div>
+  <div id="zone" class="off" role="img"><b id="qt"></b></div>
+  <div class="sp"></div>
+  <div id="combo"></div>
+  <div id="ans" class="off"><button id="a0"></button><button id="a1"></button><button id="a2"></button></div>
+</div>
+<div id="call" aria-live="polite"></div>
+<div id="learn" hidden><h2 id="lq"></h2><p id="lr"></p><div id="dotsA"></div><button class="big" id="next">つぎの ボール</button></div>
+
+<style>
+.scr{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;padding:12px 16px 18px}
+.scr>*{width:100%;max-width:560px;margin-inline:auto}
+.solid{background:linear-gradient(#0a1424f2,#0c1d17f5)}
+.big,.slab{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:9px 18px;border-radius:8px;text-align:left;font-size:20px;line-height:1.2;background:var(--chalk);color:var(--ink);box-shadow:0 5px 0 #9c9483,0 10px 20px #0007}
+.big:active,.slab:active{transform:translateY(4px);box-shadow:0 1px 0 #9c9483}
+.big{justify-content:center;background:linear-gradient(#f02a44,var(--red));color:#fff;font:400 24px/1.15 var(--dela);box-shadow:0 5px 0 var(--deep),0 12px 24px #0008}
+.big:active{box-shadow:0 1px 0 var(--deep)}
+.slab small,.big small{display:block;word-break:keep-all;font:800 14px/1.3 var(--body);opacity:.8}
+.me{display:flex;align-items:center;gap:8px}
+.me>div:first-child{flex:1}
+.me strong{font-size:18px;line-height:1.2;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 4px #000}
+.xp{height:9px;border-radius:5px;background:#ffffff33;overflow:hidden;margin-top:4px}.xp i{display:block;height:100%;background:var(--sun)}
+.coin{display:flex;align-items:center;gap:5px;background:var(--glass);border-radius:22px;padding:0 13px 0 9px;height:44px;font:900 23px/1 var(--num)}
+.dot{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b8,#ffc21f 55%,#b9790a);flex:none;display:inline-block;vertical-align:-4px}
+.ib{width:44px;height:44px;border-radius:50%;background:var(--glass);display:grid;place-items:center;font-size:20px;flex:none}
+#home h1{margin:14px auto 0;font:400 clamp(50px,15.5vw,92px)/.98 var(--dela);text-align:center;color:#fff;-webkit-text-stroke:.13em var(--red);paint-order:stroke fill;filter:drop-shadow(0 5px 0 #5a0612) drop-shadow(0 12px 18px #000a)}
+#home .g{margin-top:auto;display:grid;gap:10px;padding-top:25vh}
+#home .g .big{min-height:78px;font-size:27px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.two .slab{padding-inline:12px;font-size:min(17px,4.2vw);min-height:66px;word-break:keep-all}.two small{font-size:min(14px,3.45vw)}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}.three .slab{justify-content:center;text-align:center;padding-inline:4px;font-size:min(16px,3.9vw)}.three small{font-size:min(12.5px,3.1vw);white-space:nowrap}
+#mis{background:var(--glass);border-left:0;border-radius:8px;padding:9px 13px;font-size:15px}
+#mis b{color:var(--sun)}#mis div{display:flex;gap:8px;align-items:baseline;line-height:1.55}#mis div span:first-child{flex:1}#mis .d{opacity:.6;text-decoration:line-through}
+@media(max-height:640px){#home .g{padding-top:9vh}#home h1{font-size:46px}}
+@media(min-width:760px) and (min-aspect-ratio:11/10){#home>*{max-width:1100px}#home h1{margin:8px 0 0 auto;max-width:430px;font-size:clamp(40px,11vh,70px)}#home .g{margin:auto 0 0 auto;max-width:430px;padding-top:14px}#home .g .big{min-height:62px}}
+@media(max-height:520px){.dots{display:none}#ques{margin-top:0}#gau{height:14px;margin-top:4px}#gau u::after{display:none}#can{margin-top:3px;font-size:24px}#ans button{height:76px;font-size:44px;border-radius:16px}#dotsA{display:none}#call{top:14%}#call b{font-size:44px}#call span{font-size:56px}#home #mis{display:none}}
+</style>
+<section id="home" class="scr" hidden>
+  <div class="me"><div><strong id="hn"></strong><div class="xp"><i id="hx"></i></div></div><div class="coin"><i class="dot"></i><span id="hc">0</span></div><button class="ib" id="toSet" aria-label="せってい"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9zM15.5 8.5a5 5 0 0 1 0 7l1.4 1.4a7 7 0 0 0 0-9.8zM18.4 5.6a9 9 0 0 1 0 12.8l1.4 1.4a11 11 0 0 0 0-15.6z"/></svg></button></div>
+  <h1>九九<br>ホームラン</h1>
+  <div class="g">
+    <div id="mis"></div>
+    <button class="big" id="toPick"><span>10きゅう しょうぶ<small id="hbest"></small></span></button>
+    <div class="two"><button class="slab" id="toRand"><span>ランダム しょうぶ<small id="rbest"></small></span></button><button class="slab" id="toTime"><span>タイム トライアル<small id="tbest"></small></span></button></div>
+    <div class="two three"><button class="slab" id="toWeak"><span>にがて ノック<small>ふくしゅう</small></span></button><button class="slab" id="toZu"><span>九九 ずかん<small id="zcount"></small></span></button><button class="slab" id="toLock"><span>ロッカー<small>きせかえ</small></span></button></div>
+  </div>
+</section>
+
+<style>
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}.hd h2{flex:1;margin:0;font:400 25px/1.15 var(--dela)}
+.lab{margin:14px auto 7px;font-size:17px}
+.dan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.dan button{height:74px;border-radius:8px;background:var(--c);color:#fff;font:900 34px/1 var(--num);display:grid;align-content:center;justify-items:center;gap:3px;box-shadow:inset 0 -5px 0 #0004;border:3px solid #ffffff2e}
+.dan button.on,.spd button.on{border-color:#fff;box-shadow:0 0 0 3px var(--red),0 0 22px #ff3b4e88}
+.dan button span{font:900 14px var(--body);white-space:nowrap}.dan button.no{opacity:.38}
+.stars{display:flex;gap:1px}.stars svg{width:15px;height:15px;fill:#ffffff40}.stars svg.on{fill:var(--sun)}
+.spd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.spd button{min-height:66px;border-radius:8px;background:#1a2a44;border:3px solid #ffffff2e;padding:6px 12px;text-align:left;line-height:1.3;font-size:18px;word-break:keep-all}
+.spd small{display:block;font-size:14px;color:#cfd8e8}
+.ord{display:flex;gap:8px}.ord button{flex:1;height:48px;border-radius:8px;background:#1a2a44;border:3px solid #ffffff2e;font-size:17px}.ord button.on{border-color:#fff;background:#274069}
+#pick .big{margin-top:18px;min-height:72px;font-size:28px}
+.note{font-size:15px;color:#d5deec;margin:8px auto 0}
+</style>
+<section id="pick" class="scr solid" hidden>
+  <div class="hd"><button class="ib back" aria-label="もどる"><svg class="i" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8 2-2-6-6 6-6z"/></svg></button><h2 id="pickT"></h2></div>
+  <p class="lab" id="danL">どの だんと しょうぶ する？</p><div class="dan" id="danG"></div>
+  <p class="lab">ボールの はやさ</p><div class="spd" id="spdG"></div>
+  <div id="ordW"><p class="lab">もんだいの じゅんばん</p><div class="ord"><button data-o="0">バラバラ</button><button data-o="1">1から じゅんばん</button></div></div>
+  <p class="note" id="pickB"></p>
+  <button class="big" id="go">プレイボール！</button>
+</section>
+
+<style>
+#zg{display:grid;grid-template-columns:24px repeat(9,minmax(0,1fr));gap:3px}
+#zg b{display:grid;place-items:center;font:900 19px var(--num);color:#cfd8e8}
+#zg button{aspect-ratio:1/1.08;border-radius:5px;background:#24344f;font:900 clamp(17px,5.2vw,25px)/1 var(--num);color:#8fa0bb}
+#zg .l1{background:#a8552a;color:#fff}#zg .l2{background:#dfe5ee;color:var(--ink)}#zg .l3{background:linear-gradient(135deg,#fff0a8,#ffc21f 50%,#e59a0c);color:#3a2300}
+#zg .sel{outline:3px solid #fff;outline-offset:1px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px auto;font-size:14px}.key i{display:inline-block;width:16px;height:16px;border-radius:4px;margin-right:5px;vertical-align:-3px}
+#zi{background:var(--chalk);color:var(--ink);border-radius:10px;padding:12px 16px;min-height:112px;text-align:center}
+#zi strong{font-size:38px;line-height:1.1;display:block}#zi span{font-size:21px;display:block}#zi small{display:block;word-break:keep-all;font-size:15px;font-weight:800;color:#4d566b}
+.tabs{display:flex;gap:8px}.it{display:grid;gap:9px}
+.it button{display:flex;align-items:center;gap:13px;min-height:64px;padding:8px 14px;border-radius:8px;background:#1a2a44;border:3px solid #ffffff24;text-align:left;font-size:18px}
+.it button.on{border-color:var(--sun);background:#2a3f63}.it span{flex:1}
+.it em{font:900 22px var(--num);display:flex;align-items:center;gap:5px}.it em.w{font:800 15px var(--body);color:var(--sun)}
+.sw{width:52px;height:38px;border-radius:6px;flex:none;border:2px solid #fff5}
+.nm{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:9px}
+.nm label{font-size:14px}.nm input{width:100%;height:50px;margin-top:3px;border-radius:8px;border:0;padding:0 13px;font:800 20px var(--body);color:var(--ink);background:var(--chalk);user-select:text;-webkit-user-select:text}
+#lock .hd{margin-bottom:6px}
+#lock{background:linear-gradient(90deg,#0a1424f0,#0c1d17f0)}
+#set .slab{margin-bottom:10px;justify-content:space-between}
+#set .slab b{font-size:17px;color:#7b8294}#set .slab.on b{color:var(--red)}
+</style>
+<section id="zu" class="scr solid" hidden>
+  <div class="hd"><button class="ib back" aria-label="もどる"><svg class="i" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8 2-2-6-6 6-6z"/></svg></button><h2>九九ずかん</h2></div>
+  <div id="zg"></div>
+  <div class="key"><span><i style="background:#24344f"></i>まだ</span><span><i style="background:#a8552a"></i>れんしゅう中</span><span><i style="background:#dfe5ee"></i>いいかんじ</span><span><i style="background:#ffc21f"></i>はやくて かんぺき</span></div>
+  <div id="zi"></div>
+</section>
+<section id="lock" class="scr" hidden>
+  <div class="hd"><button class="ib back" aria-label="もどる"><svg class="i" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8 2-2-6-6 6-6z"/></svg></button><h2>ロッカー</h2><div class="coin"><i class="dot"></i><span id="lc"></span></div></div>
+  <div class="nm"><label>せなかの なまえ<input id="nmI" maxlength="8" autocomplete="off"></label><label>せばんごう<input id="nuI" inputmode="numeric" maxlength="2" autocomplete="off"></label></div>
+  <p class="lab">バット</p><div class="it" id="bL"></div><p class="lab">ユニフォーム</p><div class="it" id="uL"></div>
+</section>
+<section id="set" class="scr solid" hidden>
+  <div class="hd"><button class="ib back" aria-label="もどる"><svg class="i" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8 2-2-6-6 6-6z"/></svg></button><h2>せってい</h2></div>
+  <button class="slab" data-s="sfx">きゅうじょうの おと<b></b></button><button class="slab" data-s="bgm">おうえんだんの えんそう<b></b></button><button class="slab" data-s="voice">九九を よみあげる こえ<b></b></button>
+  <p class="note">iPhoneで おとが でないときは、よこの スイッチ（マナーモード）を みてね。</p>
+  <p class="note" id="svN"></p>
+  <button class="slab" id="toQr" hidden style="display:none;justify-content:center;margin-top:18px">iPadで あそぶ（QRコード）</button>
+  <button class="slab" id="toRst" style="justify-content:center;margin-top:12px">きろくを リセット</button>
+</section>
+
+<style>
+#res{background:linear-gradient(#070d1899,#070d18ee 45%);justify-content:flex-end;gap:12px;text-align:center}
+#res h2{margin:0 auto;font:400 clamp(30px,9vw,46px)/1.1 var(--dela);text-shadow:0 3px 10px #000}
+#rs{display:flex;justify-content:center;gap:8px}#rs svg{width:62px;height:62px;fill:#ffffff30}#rs svg.on{fill:var(--sun);filter:drop-shadow(0 0 12px #ffb300);animation:slam .4s}
+#rt{font:900 clamp(82px,25vw,140px)/.9 var(--num);color:#fff;text-shadow:0 5px 0 var(--deep),0 0 34px #000;font-variant-numeric:tabular-nums}
+#rn{color:var(--sun);font:400 24px/1.2 var(--dela)}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
+.st div{background:#0b1626;padding:8px 4px}.st b{display:block;font:900 31px/1.05 var(--num)}.st small{font-size:13px;color:#cfd8e8}
+#rw{background:var(--chalk);color:var(--ink);border-radius:8px;padding:9px 13px;font-size:16px}
+#rw b{display:inline-block;margin:2px 7px;font-size:20px;white-space:nowrap}
+#rst{justify-content:center;gap:12px}#rst h2{font:400 clamp(26px,7.5vw,34px)/1.25 var(--dela);text-align:center;margin:0 auto}#rst p{text-align:center;word-break:keep-all;margin:0 auto 10px}
+#pau{background:#070d18e6;justify-content:center;gap:12px}
+#toast{width:max-content;word-break:keep-all;position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:40;background:var(--sun);color:#2a1a00;border-radius:8px;padding:9px 18px;font-size:17px;text-align:center;max-width:92vw;box-shadow:0 10px 30px #000a;animation:up .25s}
+</style>
+<section id="res" class="scr" hidden>
+  <h2 id="rh"></h2><div id="rs"></div><div><small id="rl">トータルスコア</small><div id="rt">0</div><div id="rn"></div></div>
+  <div class="st"><div><small>ホームラン</small><b id="r1"></b></div><div><small>さいちょう</small><b id="r2"></b></div><div><small>せいかい</small><b id="r3"></b></div></div>
+  <div id="rw"></div><div><i class="dot"></i> <span id="rc"></span></div>
+  <button class="big" id="again">もういちど！</button><button class="slab" id="rhome" style="justify-content:center">ホームに もどる</button>
+</section>
+<section id="pau" class="scr" hidden><h2 style="font:400 34px var(--dela);text-align:center;margin:0 auto 8px">タイム！</h2><button class="big" id="res1">つづける</button><button class="slab" id="res2" style="justify-content:center">しあいを やめる</button></section>
+<style>
+.qrc{background:#fff;border-radius:14px;padding:6px;max-width:min(340px,52vh)!important;box-shadow:0 14px 40px #000a}.qrc svg{display:block;width:100%;height:auto;fill:#0b1322}
+#qr .cap{font:400 clamp(19px,5.4vw,24px)/1.4 var(--dela);text-align:center;word-break:keep-all;margin:16px auto 4px}#qr .note{text-align:center;word-break:keep-all}
+#own{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-size:15px;line-height:1.65;color:#dfe7f3}#qr claude-share .slab{justify-content:center;margin-top:12px}
+@media(min-width:760px) and (min-aspect-ratio:11/10){#qr.scr>*{max-width:640px}}
+</style>
+<!-- the code holds this page's own address,  -->
+<section id="qr" class="scr solid" hidden>
+  <div class="hd"><button class="ib" id="qrB" aria-label="もどる"><svg class="i" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8 2-2-6-6 6-6z"/></svg></button><h2>iPadで あそぶ</h2></div>
+  <div class="qrc"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="九九ホームランを ひらく QRコード"><path d="M4 4h7v1h-7zM12 4h1v1h-1zM17 4h4v1h-4zM22 4h2v1h-2zM25 4h3v1h-3zM30 4h1v1h-1zM34 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM20 5h3v1h-3zM24 5h1v1h-1zM26 5h3v1h-3zM32 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h2v1h-2zM18 6h2v1h-2zM22 6h6v1h-6zM31 6h1v1h-1zM34 6h1v1h-1zM36 6h3v1h-3zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h3v1h-3zM17 7h2v1h-2zM20 7h6v1h-6zM27 7h3v1h-3zM31 7h2v1h-2zM34 7h1v1h-1zM36 7h3v1h-3zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h2v1h-2zM17 8h1v1h-1zM19 8h1v1h-1zM27 8h1v1h-1zM29 8h1v1h-1zM34 8h1v1h-1zM36 8h3v1h-3zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM25 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h7v1h-7zM14 11h2v1h-2zM17 11h3v1h-3zM26 11h2v1h-2zM29 11h1v1h-1zM31 11h2v1h-2zM5 12h1v1h-1zM10 12h3v1h-3zM14 12h2v1h-2zM19 12h1v1h-1zM21 12h2v1h-2zM25 12h2v1h-2zM28 12h1v1h-1zM30 12h1v1h-1zM32 12h2v1h-2zM39 12h2v1h-2zM4 13h4v1h-4zM15 13h2v1h-2zM18 13h2v1h-2zM24 13h2v1h-2zM27 13h4v1h-4zM32 13h1v1h-1zM34 13h1v1h-1zM36 13h1v1h-1zM7 14h1v1h-1zM9 14h4v1h-4zM14 14h2v1h-2zM19 14h1v1h-1zM21 14h1v1h-1zM28 14h5v1h-5zM34 14h2v1h-2zM37 14h1v1h-1zM39 14h2v1h-2zM7 15h2v1h-2zM11 15h1v1h-1zM14 15h1v1h-1zM16 15h2v1h-2zM22 15h1v1h-1zM24 15h1v1h-1zM30 15h1v1h-1zM34 15h1v1h-1zM37 15h1v1h-1zM39 15h2v1h-2zM6 16h2v1h-2zM10 16h1v1h-1zM12 16h2v1h-2zM15 16h5v1h-5zM23 16h3v1h-3zM27 16h1v1h-1zM31 16h1v1h-1zM34 16h1v1h-1zM37 16h1v1h-1zM39 16h2v1h-2zM4 17h1v1h-1zM6 17h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM13 17h4v1h-4zM19 17h1v1h-1zM21 17h1v1h-1zM23 17h2v1h-2zM27 17h1v1h-1zM31 17h1v1h-1zM33 17h1v1h-1zM38 17h1v1h-1zM6 18h1v1h-1zM8 18h3v1h-3zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h3v1h-3zM24 18h2v1h-2zM29 18h4v1h-4zM34 18h1v1h-1zM36 18h2v1h-2zM39 18h2v1h-2zM4 19h1v1h-1zM8 19h1v1h-1zM12 19h2v1h-2zM16 19h1v1h-1zM20 19h2v1h-2zM24 19h1v1h-1zM28 19h1v1h-1zM30 19h2v1h-2zM33 19h3v1h-3zM37 19h2v1h-2zM5 20h7v1h-7zM15 20h4v1h-4zM22 20h1v1h-1zM24 20h2v1h-2zM29 20h3v1h-3zM33 20h2v1h-2zM36 20h1v1h-1zM38 20h2v1h-2zM4 21h3v1h-3zM8 21h1v1h-1zM13 21h3v1h-3zM17 21h1v1h-1zM21 21h4v1h-4zM26 21h1v1h-1zM28 21h1v1h-1zM31 21h3v1h-3zM35 21h1v1h-1zM5 22h2v1h-2zM8 22h1v1h-1zM10 22h4v1h-4zM18 22h1v1h-1zM20 22h3v1h-3zM25 22h1v1h-1zM27 22h1v1h-1zM31 22h2v1h-2zM34 22h1v1h-1zM38 22h1v1h-1zM40 22h1v1h-1zM4 23h3v1h-3zM8 23h2v1h-2zM11 23h4v1h-4zM17 23h2v1h-2zM20 23h1v1h-1zM22 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM32 23h1v1h-1zM34 23h4v1h-4zM39 23h2v1h-2zM4 24h1v1h-1zM9 24h5v1h-5zM15 24h4v1h-4zM21 24h1v1h-1zM26 24h1v1h-1zM30 24h2v1h-2zM33 24h6v1h-6zM40 24h1v1h-1zM6 25h1v1h-1zM9 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM22 25h3v1h-3zM26 25h2v1h-2zM30 25h3v1h-3zM35 25h5v1h-5zM4 26h1v1h-1zM6 26h1v1h-1zM9 26h3v1h-3zM14 26h3v1h-3zM18 26h2v1h-2zM23 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM34 26h1v1h-1zM38 26h3v1h-3zM4 27h3v1h-3zM12 27h1v1h-1zM14 27h2v1h-2zM18 27h2v1h-2zM22 27h2v1h-2zM26 27h3v1h-3zM30 27h2v1h-2zM34 27h2v1h-2zM37 27h1v1h-1zM5 28h1v1h-1zM7 28h1v1h-1zM9 28h4v1h-4zM15 28h2v1h-2zM19 28h1v1h-1zM21 28h4v1h-4zM27 28h1v1h-1zM29 28h2v1h-2zM32 28h6v1h-6zM39 28h1v1h-1zM4 29h1v1h-1zM6 29h2v1h-2zM9 29h1v1h-1zM12 29h7v1h-7zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM34 29h2v1h-2zM37 29h3v1h-3zM4 30h1v1h-1zM6 30h1v1h-1zM9 30h10v1h-10zM21 30h1v1h-1zM24 30h3v1h-3zM29 30h1v1h-1zM34 30h1v1h-1zM36 30h1v1h-1zM39 30h2v1h-2zM4 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM20 31h3v1h-3zM24 31h1v1h-1zM26 31h3v1h-3zM31 31h1v1h-1zM33 31h1v1h-1zM35 31h1v1h-1zM37 31h4v1h-4zM4 32h1v1h-1zM8 32h1v1h-1zM10 32h2v1h-2zM13 32h1v1h-1zM15 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM24 32h3v1h-3zM28 32h3v1h-3zM32 32h7v1h-7zM40 32h1v1h-1zM12 33h1v1h-1zM15 33h3v1h-3zM19 33h4v1h-4zM25 33h1v1h-1zM27 33h1v1h-1zM32 33h1v1h-1zM36 33h2v1h-2zM4 34h7v1h-7zM12 34h1v1h-1zM14 34h1v1h-1zM16 34h1v1h-1zM18 34h3v1h-3zM22 34h1v1h-1zM24 34h1v1h-1zM27 34h6v1h-6zM34 34h1v1h-1zM36 34h5v1h-5zM4 35h1v1h-1zM10 35h1v1h-1zM17 35h6v1h-6zM24 35h2v1h-2zM30 35h3v1h-3zM36 35h2v1h-2zM39 35h2v1h-2zM4 36h1v1h-1zM6 36h3v1h-3zM10 36h1v1h-1zM13 36h2v1h-2zM18 36h3v1h-3zM23 36h14v1h-14zM38 36h3v1h-3zM4 37h1v1h-1zM6 37h3v1h-3zM10 37h1v1h-1zM13 37h2v1h-2zM16 37h1v1h-1zM18 37h1v1h-1zM24 37h3v1h-3zM29 37h2v1h-2zM34 37h1v1h-1zM36 37h1v1h-1zM39 37h1v1h-1zM4 38h1v1h-1zM6 38h3v1h-3zM10 38h1v1h-1zM13 38h1v1h-1zM17 38h1v1h-1zM19 38h3v1h-3zM24 38h1v1h-1zM27 38h4v1h-4zM33 38h1v1h-1zM35 38h1v1h-1zM40 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM12 39h1v1h-1zM14 39h9v1h-9zM27 39h1v1h-1zM31 39h2v1h-2zM34 39h2v1h-2zM40 39h1v1h-1zM4 40h7v1h-7zM20 40h1v1h-1zM23 40h1v1h-1zM25 40h1v1h-1zM32 40h2v1h-2zM37 40h1v1h-1zM40 40h1v1h-1z"/></svg></div>
+  <p class="cap">iPadの カメラを むけてね</p><p class="note">きろくは あそんだ きかいごとに のこるよ。</p>
+  <div id="own" hidden><b>おうちの方へ</b>　はじめに1回だけ設定が必要です。パソコンでこの画面を開き、「共有」で「リンクを持つ誰でも」を選ぶと、ログインなしで開けるようになります。</div>
+  <claude-share hidden><button class="slab">共有の設定をひらく</button></claude-share>
+</section>
+<section id="rst" class="scr solid" hidden><h2>きろくを ぜんぶ けす？</h2><p>さいこうてん・ほし・ランク・九九ずかんが さいしょに もどるよ。<br>けしたら もとに もどせないよ。<br>コインと バットと ユニフォームは のこるよ。</p><button class="big" id="rstNo">けさないで もどる</button><button class="slab" id="rstYes" style="justify-content:center">きろくを けす</button></section>
+<div id="toast" hidden></div>
+<script>window.KIROKU={"id": "kuku", "keys": ["kukuhr"], "site": 1};/* kiroku.js が読みこめないときも、アプリは始める */addEventListener("load",()=>{if(window.__kiroku)return;(async()=>{for(const s of [...document.querySelectorAll('script[type="text/kiroku"]')]){const n=document.createElement("script");if(s.dataset.type)n.type=s.dataset.type;if(s.dataset.src){const p=new Promise(r=>{n.onload=n.onerror=r});n.src=s.dataset.src;s.after(n);await p}else{n.textContent=s.textContent;s.after(n)}}})()});</script>
+<script src="../kiroku.js"></script>
+<script type="text/kiroku" data-src="game.js" data-type="module"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+/* きょうだいリーグ：うんどうかい。赤組と白組、土のグラウンド、万国旗の色 */
+:root{color-scheme:light;--bg:#f3e7c3;--bg2:#e9d8a6;--ink:#22304a;--ink2:#6b7892;--card:#fffdf8;--line:#d9c99a;--acc:#e5383b;--acc-ink:#fff;--acc2:#3a86ff;--ok:#2a9d8f;--ng:#e5383b;--gold:#ffb703;
+  --fd:"RocknRoll One","M PLUS Rounded 1c",sans-serif;--fb:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;--fn:"Fredoka","M PLUS Rounded 1c",sans-serif;--r:18px;--sh:0 4px 0 rgba(34,48,74,.1),0 10px 22px rgba(34,48,74,.12);--toast:#e5383b;--toast-st:#fff;--coin-bg:#fffdf8}
+body{background:radial-gradient(ellipse 120% 60% at 50% 110%,#fff 0 30%,transparent 31%),repeating-linear-gradient(0deg,transparent 0 58px,rgba(255,255,255,.5) 58px 62px),var(--bg)}
+.n{font-family:var(--fn);font-weight:600}
+.emo{font-size:clamp(40px,8vmin,76px);line-height:1.1}
+.shp{width:clamp(40px,7.5vmin,70px)}
+.grd{width:clamp(96px,19vmin,170px)}
+.cub{width:clamp(150px,30vmin,250px)}
+.its{display:grid;grid-template-columns:repeat(5,auto);gap:2px 6px;justify-content:center}
+.its span{font-size:clamp(26px,5vmin,44px);line-height:1.15}.its.sm span{font-size:clamp(22px,4vmin,36px)}
+.eqv{display:flex;align-items:center;gap:10px;justify-content:center}.eqv i{font-style:normal;font-family:var(--fn);font-size:1.8em;color:var(--acc)}
+.eq{font-family:var(--fn);font-weight:600;font-size:clamp(34px,7vmin,64px);letter-spacing:.03em}
+.seq{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.seq .n{display:grid;place-items:center;min-width:clamp(50px,9vmin,84px);height:clamp(50px,9vmin,84px);padding:0 6px;background:#fff;border:3px solid var(--ink);border-radius:14px;font-size:clamp(24px,4.6vmin,42px)}
+.seq .n.q,.pq{background:var(--gold)}
+.prow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.pq{display:grid;place-items:center;width:clamp(40px,7.5vmin,70px);height:clamp(40px,7.5vmin,70px);border-radius:12px;border:3px dashed var(--ink);font-family:var(--fn);font-weight:600;font-size:1.6em}
+.arw{display:flex;gap:12px;align-items:center;justify-content:center}
+.arw .grd{width:clamp(130px,26vmin,220px)}
+.cmds{display:flex;flex-wrap:wrap;gap:4px;max-width:120px}
+.cmds b{display:grid;place-items:center;width:clamp(34px,6vmin,50px);height:clamp(34px,6vmin,50px);border-radius:10px;background:var(--ink);color:#fff;font-size:clamp(20px,3.6vmin,30px);font-family:var(--fn)}
+.lg p{font-size:1.1em;margin:4px 0;display:flex;align-items:center;gap:8px;justify-content:center;font-family:var(--fn);font-weight:600}
+.lg .emo{font-size:clamp(34px,6.5vmin,56px)}
+
+/* ホーム */
+.home{padding-top:0}
+.hd{position:relative;margin:0 calc(-1*max(16px,3vw)) 16px;padding:44px max(16px,3vw) 14px;text-align:center;background:linear-gradient(#8ecae6,#d8f0fb)}
+.flags{position:absolute;left:0;right:0;top:0;width:100%;height:40px}
+.hd h1{font-size:clamp(34px,7.5vmin,64px);color:var(--ink);letter-spacing:.04em;text-shadow:3px 3px 0 #fff}
+.hd p{font-weight:800;font-size:.9em}
+.hd .coin{position:absolute;right:12px;top:44px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mode{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 10px;border-radius:24px;color:#fff;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);line-height:1.35}
+.mode:active{transform:translateY(6px);box-shadow:0 2px 0 var(--ink)}
+.mode.tug{background:linear-gradient(90deg,var(--acc) 0 50%,#fff 50%);color:var(--ink)}
+.mode.tug b,.mode.tug small{background:rgba(255,255,255,.88);padding:0 10px;border-radius:8px}
+.mode.toss{background:var(--ok)}
+.mi{font-size:clamp(44px,9vmin,72px);line-height:1.1}
+.mode b{font-family:var(--fd);font-weight:400;font-size:clamp(24px,4.6vmin,38px)}
+.mode small{font-weight:800;font-size:.76em}.mode em{font-style:normal;font-weight:800;font-size:.72em;background:rgba(0,0,0,.2);padding:0 10px;border-radius:999px}
+.players{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:18px}
+.vsb{font-family:var(--fd);font-size:1.6em;color:var(--ink)}
+.pcard{background:var(--card);border-radius:22px;border:4px solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sh);min-width:0}
+.pcard.c0{border-top:14px solid var(--acc)}.pcard.c1{border-top:14px solid #cfd6e4}
+.pct{display:flex;gap:8px;align-items:center}
+.pct input{flex:1;min-width:0;font:inherit;font-family:var(--fd);font-size:1.15em;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
+.pct span{font-weight:800;font-size:.8em;white-space:nowrap}
+.plv{display:flex;align-items:center;justify-content:center;gap:16px}
+.plv div{text-align:center;line-height:1.1}.plv small{font-weight:800;font-size:.7em;color:var(--ink2)}.plv b{display:block;font-family:var(--fn);font-size:2.4em;font-weight:600}
+.plv .ib{background:var(--ink);color:#fff;font-family:var(--fn);font-size:1.6em;font-weight:600}
+.ptypes{display:flex;flex-wrap:wrap;gap:6px}
+.ptypes button{font-weight:800;font-size:.72em;padding:6px 10px;border-radius:999px;background:var(--bg2);min-height:36px}
+.facel{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:800;font-size:.84em;margin:14px 0}
+.facel input{width:24px;height:24px}
+.row2{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.sec{font-size:clamp(20px,3.4vmin,28px);margin:24px 0 10px}
+.med{min-width:36px;height:36px;padding:0 4px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);font-family:var(--fn);font-weight:600;font-size:15px;border:3px solid var(--ink)}
+.hfoot{display:flex;justify-content:center;padding:28px 0 8px}
+
+/* たいせん・きょうりょくの がめん */
+#app.arenav{background:var(--bg)}
+.arena{height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;grid-template-areas:"m m" "a b"}
+.arena .mid{grid-area:m;display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--ink);color:#fff}
+.h0{grid-area:a;background:#ffe9e7;border-right:3px solid var(--ink)}.h1{grid-area:b;background:#f4f7fc;border-left:3px solid var(--ink)}
+.half{display:flex;flex-direction:column;min-height:0;min-width:0;position:relative}
+.pname{display:flex;justify-content:space-between;align-items:center;padding:4px 14px;font-weight:800}
+.h0 .pname{background:var(--acc);color:#fff}.h1 .pname{background:#fff;color:var(--ink);border-bottom:2px solid #cfd6e4}
+.pname span{font-family:var(--fn);font-size:1.5em;font-weight:600}
+.pan{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:8px;padding:8px 10px 14px;transition:opacity .15s}
+.half.pen .pan,.pan.pen{opacity:.35}
+.pp{font-family:var(--fd);font-size:clamp(18px,3.4vmin,30px);text-align:center}
+.pv{display:grid;place-items:center;min-height:0;transition:opacity .2s}
+.pv.hid{opacity:0}
+.pc{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:10px;width:100%;max-width:520px}
+.pc.wait{visibility:hidden}
+.pb{min-height:clamp(74px,14vmin,130px);border-radius:18px;background:#fff;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);display:grid;place-items:center;font-size:clamp(28px,5.6vmin,52px);padding:6px;touch-action:none}
+.pb:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.pb.ok{background:var(--ok);color:#fff}.pb.ng{background:#f3c5c5;opacity:.5}
+.pb .grd{width:clamp(64px,12vmin,110px)}
+.mn{font-weight:800;font-size:.8em;white-space:nowrap;max-width:6em;overflow:hidden;text-overflow:ellipsis}
+.n0{color:#ff9a9c}
+.rope{flex:1;position:relative;height:30px;border-radius:15px;background:linear-gradient(90deg,var(--acc) 0 16%,#c9a36a 16% 84%,#fff 84%);border:3px solid #fff;overflow:visible}
+.rope::before{content:"";position:absolute;inset:8px 16%;background:repeating-linear-gradient(60deg,#a8743f 0 6px,#8a5a36 6px 12px);border-radius:4px}
+.rk{position:absolute;top:-8px;left:calc(50% + var(--p,0) * 34%);width:16px;height:40px;margin-left:-8px;background:var(--gold);border:3px solid #fff;border-radius:6px;transition:left .3s cubic-bezier(.3,1.5,.5,1)}
+.basket{flex:1;display:flex;align-items:center;gap:10px}
+.bk{flex:1;display:grid;grid-template-columns:repeat(24,1fr);gap:3px}
+.bk i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.18)}
+.bk i.on{background:var(--gold);animation:pop .3s}
+.bk i:nth-child(odd).on{background:#ff6b6d}
+.basket b{font-family:var(--fn);font-size:1.6em}
+.clock{font-family:var(--fn);font-weight:600;font-size:1.5em;background:#fff;color:var(--ink);border-radius:10px;min-width:2.4em;text-align:center}
+.clock.hot{background:var(--acc);color:#fff}
+.quit{--ib-bg:rgba(255,255,255,.18);width:40px;height:40px}
+.arena.face{grid-template-columns:1fr;grid-template-rows:1fr auto 1fr;grid-template-areas:"a" "m" "b"}
+.arena.face .h0{transform:rotate(180deg);border:0}.arena.face .h1{border:0}
+@media (max-aspect-ratio:1/1){.arena:not(.face){grid-template-columns:1fr;grid-template-rows:auto 1fr 1fr;grid-template-areas:"m" "a" "b"}.h0,.h1{border:0}.h0{border-bottom:3px solid var(--ink)}}
+.vsr{display:flex;justify-content:center;gap:14px;align-items:center;font-weight:800}
+.vsr b{font-family:var(--fn);font-size:2.4em;color:var(--acc)}.vsr i{font-style:normal}
+
+/* ひとりで */
+.soloq .qprompt{background:none;box-shadow:none;justify-content:center}.soloq .qtext{flex:none;font-family:var(--fd);font-weight:400}
+.solo .ch{border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);min-height:clamp(84px,15vmin,140px);font-size:clamp(30px,6vmin,56px)}
+.solo .ch .grd{width:clamp(70px,13vmin,120px)}
+.memo1{animation:memoHide 1ms linear forwards;animation-delay:inherit}
+.memo1{animation-name:memoHide;animation-fill-mode:forwards;animation-timing-function:steps(1,end)}
+@keyframes memoHide{to{opacity:0}}
+.late .ch{animation:lateIn 1ms steps(1,end) both;animation-delay:var(--late,0ms)}
+@keyframes lateIn{from{visibility:hidden}to{visibility:visible}}
+@media (max-width:620px){.players{grid-template-columns:1fr}.vsb{text-align:center}.modes{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+
+/* レベル1：かずの くらべっこ */
+.ch .its.sm,.pb .its.sm{display:grid;grid-template-columns:repeat(3,auto);gap:2px;justify-content:center;padding:4px;border:0;background:none}.ch .its.sm span,.pb .its.sm span{font-size:clamp(20px,3.8vmin,34px);line-height:1.2}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="まなびの ひろば"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
+<title>まなびの ひろば</title>
+<meta name="claude:search" content="子ども向け学習アプリの入り口ページ。算数、漢字、英語、国語、九九、ひらがな、パズルなど15本のアプリを、小学生向け・年中さん向け・ふたりで遊ぶ、の3つに分けてカードで並べている。カードを押すとそのアプリが開く。学習アプリ一覧、ランチャー。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* 学校の そうがんきょうで のぞいた「ひろば」。黒板の緑・チョークの白・画用紙の色。レイアウト：見出し → 3つの棚にカード */
+:root{color-scheme:light;--board:#2f5d50;--board2:#254a40;--chalk:#fdfbf3;--paper:#fffdf6;--ink:#2b3a36;--ink2:#6d7a75;--line:#e4dcc4;--sun:#f5b73c;--red:#e2574c;--blue:#4a90c8;--pink:#ee7fa6;
+  --fd:"Yusei Magic","Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;--fb:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--fb);font-weight:500;line-height:1.6;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2{font-family:var(--fd);font-weight:400;margin:0;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(var(--board),var(--board2));color:var(--chalk);padding:clamp(22px,5vw,44px) max(16px,4vw) clamp(26px,5vw,40px);border-bottom:10px solid #b98b52;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 30%,rgba(255,255,255,.07),transparent 55%),radial-gradient(ellipse at 85% 80%,rgba(255,255,255,.05),transparent 50%)}
+.top>*{position:relative}
+.top small{display:block;font-weight:700;letter-spacing:.24em;font-size:clamp(12px,1.8vw,15px);opacity:.85}
+.top h1{font-size:clamp(40px,9vw,84px);line-height:1.15;letter-spacing:.06em}
+.top h1 span{color:var(--sun)}
+.top p{margin:8px 0 0;font-size:clamp(15px,2.2vw,19px);max-width:34em}
+.chalks{position:absolute;right:max(16px,4vw);bottom:-2px;display:flex;gap:8px}
+.chalks i{width:44px;height:11px;border-radius:3px 3px 0 0;background:var(--chalk)}
+.chalks i:nth-child(2){background:var(--sun);width:30px}.chalks i:nth-child(3){background:#f29ab5;width:38px}
+</style>
+<header class="top">
+  <small>がくしゅう アプリ いちらん</small>
+  <h1>まなびの <span>ひろば</span></h1>
+  <p>あそびたい アプリを おすと ひらくよ。ぜんぶで 15こ。</p>
+  <div class="chalks" aria-hidden="true"><i></i><i></i><i></i></div>
+</header>
+
+<style>
+main{padding:clamp(18px,4vw,36px) max(16px,4vw) 48px;max-width:1180px;margin:0 auto}
+section{margin-bottom:clamp(28px,5vw,44px)}
+.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:6px;border-bottom:4px solid var(--c)}
+.sh h2{font-size:clamp(24px,4.4vw,36px);color:var(--c)}
+.sh span{font-weight:700;font-size:.9em;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.app{display:flex;flex-direction:column;background:#fff;border:3px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 0 var(--line);transition:transform .12s,box-shadow .12s}
+.app:hover{transform:translateY(-3px);box-shadow:0 9px 0 var(--line)}
+.app:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.pic{height:112px;display:grid;place-items:center;font-size:58px;line-height:1;background:var(--bg);position:relative}
+.pic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 14px,transparent 14px 28px)}
+.txt{padding:12px 16px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.tag{align-self:flex-start;font-size:.72em;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:1px 12px}
+.app b{font-family:var(--fd);font-weight:400;font-size:1.3em;line-height:1.35}
+.app em{font-style:normal;font-size:.86em;color:var(--ink2);line-height:1.5}
+.key{margin-top:auto;padding-top:6px;font-size:.72em;font-weight:700;color:var(--ink2)}
+.key.open{color:#2f8a5b}
+</style>
+<main>
+
+<section style="--c:var(--blue)">
+  <div class="sh"><h2>小学生 むけ</h2><span>さんすう・こくご・えいご 8こ</span></div>
+  <div class="grid">
+    <a class="app" href="gm/index.html"><div class="pic" style="--bg:#16395c">🏟️</div><div class="txt"><span class="tag">さんすう</span><b>球団GMスタジアム</b><em>けいさん道場、わり算、小数、分数、打りつ</em></div></a>
+    <a class="app" href="kanji/index.html"><div class="pic" style="--bg:#1f6b4a">🗾</div><div class="txt"><span class="tag">かん字</span><b>漢字甲子園</b><em>47都道府県を まわって 読み書き</em></div></a>
+    <a class="app" href="phonics/index.html"><div class="pic" style="--bg:#4aa3e6">🔤</div><div class="txt"><span class="tag">えいご</span><b>フォニックス・スタジアム</b><em>音を 聞いて、読んで、つづる</em></div></a>
+    <a class="app" href="abc/index.html"><div class="pic" style="--bg:#7ec3ee">⚾</div><div class="txt"><span class="tag">えいご</span><b>ABCボールパーク</b><em>アルファベットと ローマ字</em></div></a>
+    <a class="app" href="saku/index.html"><div class="pic" style="--bg:#1d3b30">✏️</div><div class="txt"><span class="tag">こくご</span><b>作文コーチ</b><em>文の くみ立て、ことば、作文</em></div></a>
+    <a class="app" href="sansu/index.html"><div class="pic" style="--bg:#4fae4f">🧢</div><div class="txt"><span class="tag">さんすう</span><b>さんすうスタジアム</b><em>たし算、ひき算、長さ、時こく、九九</em></div></a>
+    <a class="app" href="kuku/index.html"><div class="pic" style="--bg:#0f2233">💥</div><div class="txt"><span class="tag">九九</span><b>九九ホームラン</b><em>こたえて 打つ 3Dの バッティング</em></div></a>
+    <a class="app" href="kakuren/index.html"><div class="pic" style="--bg:#8fd08a">🦊</div><div class="txt"><span class="tag">九九</span><b>かくれんぼ九九</b><em>どうぶつに かくれた 数を あてる</em></div></a>
+  </div>
+</section>
+
+<section style="--c:var(--pink)">
+  <div class="sh"><h2>ねんちゅうさん むけ</h2><span>こえで あんない する 4こ</span></div>
+  <div class="grid">
+    <a class="app" href="sweets/index.html"><div class="pic" style="--bg:#ffd6e4">🧁</div><div class="txt"><span class="tag">かず</span><b>きらきらスイーツ＆ステージ</b><em>かぞえる、あわせる、とけい、おかいもの</em></div></a>
+    <a class="app" href="ohanashi/index.html"><div class="pic" style="--bg:#b9dc9a">🦉</div><div class="txt"><span class="tag">よむ</span><b>おはなしのもり</b><em>もじさがし、おとあそび、おはなし</em></div></a>
+    <a class="app" href="moji/index.html"><div class="pic" style="--bg:#ffc9de">🏰</div><div class="txt"><span class="tag">もじ</span><b>もじひめのおしろ</b><em>ひらがな・カタカナを かく、パズル</em></div></a>
+    <a class="app" href="onshitsu/index.html"><div class="pic" style="--bg:#bfe3c6">🌷</div><div class="txt"><span class="tag">ちえ</span><b>ひみつの おんしつ</b><em>もじ、かず、かたち、めいろ、きおく</em></div></a>
+  </div>
+</section>
+
+<section style="--c:var(--red)">
+  <div class="sh"><h2>ふたりで</h2><span>1だいで いっしょに 1こ</span></div>
+  <div class="grid">
+    <a class="app" href="kyodai/index.html"><div class="pic" style="--bg:#f3e7c3">🪢</div><div class="txt"><span class="tag">パズル</span><b>きょうだいリーグ</b><em>つなひきで たいせん、玉入れで きょうりょく</em></div></a>
+  </div>
+</section>
+
+<section style="--c:#9a6a2f">
+  <div class="sh"><h2>パズル</h2><span>じっくり かんがえる 2こ</span></div>
+  <div class="grid">
+    <a class="app" href="wood/index.html"><div class="pic" style="--bg:#d9984f">🪵</div><div class="txt"><span class="tag">パズル</span><b>木のブロックパズル</b><em>ブロックを ならべて、たてか よこを そろえる</em></div></a>
+    <a class="app" href="pai/index.html"><div class="pic" style="--bg:#4f8f5b">🀄</div><div class="txt"><span class="tag">パズル</span><b>すべる牌あわせ</b><em>おなじ 牌を すべらせて けす</em></div></a>
+  </div>
+</section>
+
+<style>
+.note{font-size:.85em;color:var(--ink2);border-top:2px dashed var(--line);padding-top:14px;max-width:46em}
+.note b{color:var(--ink)}.note p{margin:6px 0}
+.bk{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.bk button{font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:8px 20px;border:0;border-radius:14px;background:var(--board);color:#fff;cursor:pointer}.bk .s{background:#e6dfca;color:var(--ink)}#msg{font-weight:700;color:var(--red);min-height:1.6em}
+</style>
+<div class="note"><b>おうちの方へ</b>
+<p id="stat">記録はこのiPadの中の2か所に自動で保存されます。ログインは不要です。Safariの共有ボタンから「ホーム画面に追加」を選び、そのアイコンから開いてください。</p>
+<div class="bk"><button id="out" type="button">15本の記録をまとめて控える</button><button id="in" type="button" class="s">控えから戻す</button><input id="f" type="file" accept=".json,application/json" hidden></div>
+<p id="msg" role="status"></p>
+<p>iPadの故障や買い替えに備えて、月に1回ほど控えを「ファイル」アプリのiCloud Driveに保存してください。Claude版の記録は、各アプリの左端の🏠から「記録の控え」を開き、記録コードで移せます。</p></div>
+</main>
+<script>
+{
+const KEYS={"gm": ["kd.gm.v1"], "kanji": ["kd.kanji.v1"], "phonics": ["kd.phonics.v1"], "abc": ["abc-ballpark-v1"], "saku": ["sakubun-coach-v1"], "sansu": ["sansu-stadium-1"], "kuku": ["kukuhr"], "kakuren": ["kakurenbo99-v1"], "sweets": ["kd.sweets.v1"], "ohanashi": ["kd.mori.v1"], "moji": ["mojihime-v1"], "onshitsu": ["himitsu-onshitsu-1"], "kyodai": ["kd.league.v1"], "wood": ["woodblock-v1"], "pai": ["paiawase-v1"]},$=i=>document.getElementById(i),say=t=>$('msg').textContent=t;
+const db=new Promise((ok,ng)=>{const r=indexedDB.open('manabi-kiroku',1);r.onupgradeneeded=()=>r.result.createObjectStore('r');r.onsuccess=()=>ok(r.result);r.onerror=()=>ng(r.error)});
+const run=async(m,f)=>{const d=await db;return new Promise((ok,ng)=>{const t=d.transaction('r',m),q=f(t.objectStore('r'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>ng(t.error)})};
+const P=a=>'data/users/ipad-'+a+'/',day=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const now=a=>{const o={};for(const k of KEYS[a]){const v=localStorage.getItem(k);if(v!=null)o[k]=v}return o};
+async function all(){const apps={};for(const a in KEYS){const s=await run('readonly',r=>r.get(P(a)+'kiroku')),l=now(a),k=Object.keys(l).length?l:s&&s.keys;if(k&&Object.keys(k).length)apps[a]={t:s&&s.t||Date.now(),keys:k}}return apps}
+const last=()=>{const t=+localStorage.getItem('manabi:backup')||0;if(t)say('前回の控え：'+day(t)+(Date.now()-t>35*864e5?'（1か月以上たっています）':''))};last();
+let made=null;all().then(x=>made=x).catch(()=>{});
+$('out').onclick=async()=>{const apps=made||await all(),n=Object.keys(apps).length;if(!n)return say('控える記録がまだありません。');
+  const f=new File([JSON.stringify({manabi:1,t:Date.now(),apps})],'manabi-kiroku-'+day(Date.now())+'.json',{type:'application/json'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const l=document.createElement('a');l.href=window.URL.createObjectURL(f);l.download=f.name;l.click();setTimeout(()=>window.URL.revokeObjectURL(l.href),9e3)}
+    localStorage.setItem('manabi:backup',Date.now());say(n+'本の記録を控えました。')}catch(e){say(e&&e.name==='AbortError'?'控えるのをやめました。':'控えられませんでした。もう一度押してください。')}};
+let wait=null;
+$('in').onclick=async()=>{if(!wait){$('f').value='';return $('f').click()}const w=wait;wait=null;$('in').textContent='控えから戻す';let n=0;
+  try{for(const a in w.apps){if(!KEYS[a])continue;const c=w.apps[a],old=await run('readonly',r=>r.get(P(a)+'kiroku')),cur=now(a),t=Date.now();
+    const b=Object.keys(cur).length?cur:old&&old.keys;if(b&&Object.keys(b).length)await run('readwrite',r=>r.put({v:1,t:old&&old.t||t,from:'before',keys:b},P(a)+'kiroku-old-'+t.toString(36)));
+    const keys={};for(const k of KEYS[a])if(typeof c.keys[k]==='string')keys[k]=c.keys[k];if(!Object.keys(keys).length)continue;
+    const rev=t.toString(36)+'R'+n;await run('readwrite',r=>r.put({v:1,rev,t:c.t||t,keys,leg:1},P(a)+'kiroku'));
+    for(const k of KEYS[a])keys[k]!=null?localStorage.setItem(k,keys[k]):localStorage.removeItem(k);localStorage.setItem('kiroku:'+a,JSON.stringify({base:rev,dirty:0,t:c.t||t}));n++}
+    made=await all();say(n+'本の記録を戻しました。戻す前の記録も、各アプリの「記録の控え」に残っています。')}catch(e){say('途中で止まりました（'+n+'本まで完了）。もう一度お試しください。')}};
+$('f').onchange=async()=>{try{const j=JSON.parse(await $('f').files[0].text());if(!j.manabi||!j.apps)throw 0;wait=j;$('in').textContent='もう一度押すと戻します';say(day(j.t)+'の控え（'+Object.keys(j.apps).length+'本）です。今の記録と置きかえます。')}catch(e){say('この控えは読み取れません。')}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)all().then(x=>made=x)});
+addEventListener('pageshow',()=>all().then(x=>made=x).catch(()=>{}));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="まなびの ひろば"><link rel="apple-touch-icon" href="../icon.png"><link rel="icon" href="../icon.png"><link rel="manifest" href="../manifest.webmanifest">
+<title>漢字甲子園</title>
+<meta name="claude:search" content="小学生向けの漢字学習ゲーム。日本地図の47都道府県を野球の遠征のように回りながら、2年から4年の漢字の読み・書き・書き順を練習する。書き順を判定する手書き入力、県庁所在地や名物のクイズ、復習、バッジがある。漢字ドリル、都道府県の学習アプリ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Klee+One:wght@600&family=Oswald:wght@500&family=Yuji+Boku&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app"></div>
+<script>window.KIROKU={"id": "kanji", "keys": ["kd.kanji.v1"], "site": 1};/* kiroku.js が読みこめないときも、アプリは始める */addEventListener("load",()=>{if(window.__kiroku)return;(async()=>{for(const s of [...document.querySelectorAll('script[type="text/kiroku"]')]){const n=document.createElement("script");if(s.dataset.type)n.type=s.dataset.type;if(s.dataset.src){const p=new Promise(r=>{n.onload=n.onerror=r});n.src=s.dataset.src;s.after(n);await p}else{n.textContent=s.textContent;s.after(n)}}})()});</script>
+<script src="../kiroku.js"></script>
+<script type="text/kiroku" data-src="core.js"></script>
+<script type="text/kiroku" data-src="words.js"></script>
+<script type="text/kiroku" data-src="strokes.js"></script>
+<script type="text/kiroku" data-src="map.js"></script>
+<script type="text/kiroku" data-src="app.js"></script>
+</body>
+</html>
